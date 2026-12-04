@@ -220,6 +220,10 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 <p id="d">You drop in with only a knife. Sneak up behind guards and stab them, loot guns, grenades, armor, heals and backpacks, and be the last one standing before the zone closes in. Hold the left side to move. Knife and guns fire automatically.</p>
 <canvas id="kc" width="260" height="150" style="display:none;position:static;width:260px;height:150px;border:2px solid #000;margin:6px 0"></canvas><button id="go">DROP IN</button><button id="ex" style="display:none;margin-top:8px;font:inherit;padding:8px 16px;background:#cfe3f7;color:#123;border:2px solid #000">EXIT (40S)</button></div>
 <script>
+/* compatibility + reliability helpers (older phones, flaky networks) */
+if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]:(r||0),w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
+var ERRSHOWN=0;function showErr(m){if(ERRSHOWN++)return;try{const d=document.createElement('div');d.style.cssText='position:fixed;left:8px;right:8px;top:8px;z-index:99999;background:#7a0f1d;color:#fff;font:13px/1.3 system-ui,sans-serif;padding:8px 10px;border:2px solid #fff;border-radius:8px';d.textContent='Game error: '+m+' - refresh the page, or open the link in Chrome.';document.body.appendChild(d);setTimeout(()=>d.remove(),9000)}catch(e){}}
+window.addEventListener('error',e=>{if(e&&e.message)showErr(e.message)});
 var TD=null,NET={on:0,h:0,g:0,seed:null,code:'',mute:0},NETH={peers:{},ac:0,went:0,me:0,tmo:null,started:0},NETG={id:null,ac:0,fb:[]};
 const cv=document.getElementById('c'),ctx=cv.getContext('2d'),$=i=>document.getElementById(i);
 let W,H,S,DPR;
@@ -826,7 +830,7 @@ function hud(){loTick();clsHud();hudVc();if(MPO)mpDraw();mini();lb();sbh();wbar(
  const w=P.w[P.cur];$('wp').textContent=w.g?w.n+'  '+w.mg+' / '+w.am+(P.rl>0?'  RELOADING':''):'KNIFE';
  for(const[i,n]of[['bn',P.g],['bm',P.m],['bp',P.pl]]){const e=$(i);e.lastElementChild.textContent=n;e.style.opacity=n?1:.45}if(P.dn>0)$('wp').textContent='DOWNED '+Math.ceil(P.dn)+'s'+(P.rv>0?' - REVIVING':'');else if(P.dead)$('wp').textContent='SPECTATING TEAMMATE'}
 let last=performance.now();
-function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;if((st==='play'||st==='drop')&&!pz)upd(dt);draw();hud();requestAnimationFrame(loop)}
+function loop(n){const dt=Math.min(.05,(n-last)/1000);last=n;try{if((st==='play'||st==='drop')&&!pz)upd(dt);draw();hud()}catch(e){showErr(e&&e.message||'frame error')}requestAnimationFrame(loop)}
 
 const isGhost=o=>o.inv>0; // ghosted players must not be drawn or targeted by anyone else (multiplayer: skip them for other clients)
 const CIC={
@@ -1041,6 +1045,10 @@ const TB={host(code,cb){const ch=new BroadcastChannel('hrk-'+code),ids=new Set()
  join(code,cb){const id='g'+Math.random().toString(36).slice(2,8),ch=new BroadcastChannel('hrk-'+code);ch.onmessage=e=>{const d=e.data;if(d.to===id&&d.m)cb.onMsg(d.m)};ch.postMessage({to:'h',from:id,m:null});setTimeout(cb.onOpen,50);return{send(m){ch.postMessage({to:'h',from:id,m})},close(){ch.postMessage({to:'h',from:id,bye:1});ch.close()}}}};
 const RELAY_URL='wss://simply-kings-relay.onrender.com';/* <-- paste your Render server address here, e.g. 'wss://simply-kings.onrender.com' */
 const RELAY=new URLSearchParams(location.search).get('relay')||RELAY_URL;
+const GAME_URL='https://obaemoji.github.io/Simply-kings/';
+function shareBase(){return /^https?:$/.test(location.protocol)&&location.host?location.origin+location.pathname:GAME_URL}
+function wakeRelay(){try{if(RELAY&&/^wss?:/.test(RELAY))fetch(RELAY.replace(/^ws/,'http'),{mode:'no-cors',cache:'no-store'}).catch(()=>{})}catch(e){}}
+wakeRelay();
 function wsOpen(cb,onOpen){let ws;try{ws=new WebSocket(RELAY)}catch(e){cb.onErr('server');return{close(){}}}const to=setTimeout(()=>{try{ws.close()}catch(e){}cb.onErr('timeout')},70000);let ka;ws.onopen=()=>{clearTimeout(to);ka=setInterval(()=>{try{ws.send('{"op":"p"}')}catch(e){}},20000);onOpen(ws)};ws.onerror=()=>{};ws.onclose=()=>{clearTimeout(to);clearInterval(ka);if(ws.ok)ws.ok=0,ws.onGone&&ws.onGone();else if(!ws.done){ws.done=1;cb.onErr('server')}};return ws}
 const TW={host(code,cb,o={}){const api={send(){},close(){},raw(x){}};const ws=wsOpen(cb,ws=>{api.raw=x=>{try{ws.send(JSON.stringify(x))}catch(e){}};ws.send(JSON.stringify({op:'create',code,pub:o.pub?1:0,mode:o.mode}));ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.op==='created'){ws.ok=1;ws.done=1;api.send=(id,x)=>{try{ws.send(JSON.stringify({op:'d',to:id,m:x}))}catch(er){}};cb.onOpen()}else if(m.op==='err'){ws.done=1;cb.onErr(m.e==='taken'?'unavailable-id':m.e)}else if(m.op==='conn')cb.onConn(m.id);else if(m.op==='d')cb.onMsg(m.from,m.m);else if(m.op==='close')cb.onClose(m.id)};ws.onGone=()=>cb.onErr('server')});api.close=()=>{ws.ok=0;ws.done=1;try{ws.close()}catch(e){}};return api},
  quick(mode,cb){const api={send(){},close(){}};const ws=wsOpen(cb,ws=>{ws.send(JSON.stringify({op:'quick',mode}));ws.onmessage=e=>{const m=JSON.parse(e.data);if(m.op==='joined'){ws.ok=1;ws.done=1;api.send=x=>{try{ws.send(JSON.stringify({op:'d',m:x}))}catch(er){}};cb.onOpen(m.code)}else if(m.op==='none'){ws.done=1;try{ws.close()}catch(er){}cb.onNone()}else if(m.op==='err'){ws.done=1;cb.onErr(m.e)}else if(m.op==='d')cb.onMsg(m.m);else if(m.op==='close'){ws.ok=0;cb.onClose()}};ws.onGone=()=>cb.onClose()});api.close=()=>{ws.ok=0;ws.done=1;try{ws.close()}catch(e){}};return api},
@@ -1049,7 +1057,7 @@ const TR=()=>NQ==='bc'?TB:RELAY?TW:TP;
 let NL=null;
 const nName=()=>hg('hr_name','Username'),nLv=()=>1+Math.floor(wins()/7),clean=s=>String(s||'Player').replace(/[^\w ]/g,'').slice(0,14)||'Player';
 const lms=s=>{$('lms').textContent=s||''};
-var LM='br',CDt=null,LT={br:'BATTLE ROYALE',tdm:'4V4 TDM',hp:'HARDPOINT',snd:'S&D',duel:'1V1 DUEL'};function openLobby(m){LM=m||'br';$('lob').querySelector('h2').textContent=LT[LM];$('lmode').style.display='none';$('hsub').style.display='none';$('lob').style.display='flex';$('lm').style.display='block';$('lqk').style.display=$('lpa').style.display=LM==='duel'?'none':'';$('lr').style.display='none';lms('')}
+var LM='br',CDt=null,LT={br:'BATTLE ROYALE',tdm:'4V4 TDM',hp:'HARDPOINT',snd:'S&D',duel:'1V1 DUEL'};function openLobby(m){wakeRelay();LM=m||'br';$('lob').querySelector('h2').textContent=LT[LM];$('lmode').style.display='none';$('hsub').style.display='none';$('lob').style.display='flex';$('lm').style.display='block';$('lqk').style.display=$('lpa').style.display=LM==='duel'?'none':'';$('lr').style.display='none';lms('')}
 function lobView(r){$('lm').style.display=r?'none':'block';$('lr').style.display=r?'block':'none'}
 const lcode=()=>{const A='ABCDEFGHJKMNPQRSTUVWXYZ23456789';let c='';for(let i=0;i<5;i++)c+=A[Math.random()*A.length|0];return c};
 function lobCreate(tries=0,pub=0){if(NL)return;const code=lcode();lms(RELAY?'CONNECTING TO SERVER... (CAN TAKE ~30s IF IT WAS ASLEEP)':'CREATING ROOM...');NL=TR().host(code,{onOpen(){NET.on=1;NET.h=1;NET.g=0;NET.code=code;NETH.peers={};NETH.went=0;NETH.me=0;$('lcode').textContent=code;lobView(1);lms(LM==='duel'?'SEND THE CODE TO ONE FRIEND':LM!=='br'?'FRIENDS CAN JOIN WITH THE CODE':'SHARE THE CODE WITH YOUR FRIENDS');lobRoster();if(LM!=='br')cdStart()},
@@ -1152,8 +1160,8 @@ function ngHit(t,d){NL.send({t:'hit',id:t.id,d:Math.round(d)})}
 function pbul(o){bul.push(o);if(NET.g)NETG.fb.push([o.x|0,o.y|0,o.vx|0,o.vy|0,Math.round(o.l*100)/100])}
 function netReady(){$('cs').style.display='none';loClose();$('lw').style.display='flex';if(NET.h){NETH.me=1;nhCheck()}else NL.send({t:'rdy'})}
 function netLeave(){lobLeave()}
-function lobCopy(){const t='Join my Simply Kings room! Code: '+NET.code+' - '+location.href.split('#')[0]+'#room='+NET.code;try{navigator.clipboard.writeText(t);lms('COPIED!')}catch(e){lms('CODE: '+NET.code)}}
-function lobShare(){const l=location.href.split('#')[0]+'#room='+NET.code,t='Join my Simply Kings room! Code: '+NET.code;if(navigator.share)navigator.share({title:'Simply Kings',text:t,url:l}).catch(()=>{});else lobCopy()}
+function lobCopy(){const t='Join my Simply Kings room! Code: '+NET.code+' - '+shareBase()+'#room='+NET.code;try{navigator.clipboard.writeText(t);lms('COPIED!')}catch(e){lms('CODE: '+NET.code)}}
+function lobShare(){const l=shareBase()+'#room='+NET.code,t='Join my Simply Kings room! Code: '+NET.code;if(navigator.share)navigator.share({title:'Simply Kings',text:t,url:l}).catch(()=>{});else lobCopy()}
 $('lcr').onclick=()=>lobCreate();$('ljn').onclick=lobJoin;$('lpa').onclick=()=>{$('lob').style.display='none';openCS()};$('lbk').onclick=()=>{$('lob').style.display='none'};
 function lobBack(){if($('lr').style.display==='block'){$('llv').click();return}
  if($('lmode').style.display==='block'){$('lob').style.display='none';$('hsub').style.display='block';return}
