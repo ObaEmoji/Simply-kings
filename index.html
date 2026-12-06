@@ -219,6 +219,8 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 #hpill button{font:inherit;font-size:12px;font-weight:700;padding:7px 12px;background:#12081fd9;color:#fff;border:2px solid #000;box-shadow:0 0 0 2px #7a2cd6;cursor:pointer}#hpill #hbun{color:#ffb347;box-shadow:0 0 0 2px #ff6a1a}
 .lpt.lk{opacity:.55}
 #hnm.np{background:#6a1008;box-shadow:0 0 0 2px #ffb020,0 0 10px #ff6a1a;border-radius:3px;padding:0 5px;color:#ffe9a0}
+.bp{font-size:26px;font-weight:700;color:#ffd21a;margin:2px 0 6px}.ai a{color:#9ad;text-decoration:underline}
+.bact{position:sticky;bottom:-16px;background:#12081f;padding:6px 0 10px;margin-top:6px;box-shadow:0 -10px 12px #12081f}
 </style></head><body>
 <canvas id="c"></canvas>
 <div id="hud"><div class="r"><span id="al"></span><span id="zn"></span><span id="bg"></span></div>
@@ -343,10 +345,28 @@ function accRender(){const b=$('accB');if(!b)return;let h='';
  if(ACC.rt&&ACC.email){h='<div class="ai">SIGNED IN AS</div><div class="ae">'+esc(ACC.email)+'</div><div class="ai">YOUR PREMIUM ITEMS</div><div class="al">'+PBUN.items.map(i=>'<span class="'+(owns(i)?'on':'')+'">'+esc(PI[i])+(owns(i)?' \u2713':' \uD83D\uDD12')+'</span>').join('')+'</div>'+(ACC.msg?'<div class="am">'+esc(ACC.msg)+'</div>':'')+'<button class="ab" data-a="sync">REFRESH PURCHASES</button><button class="ab" data-a="bun">OPEN BUNDLE SHOP</button><button class="ab out" data-a="out">SIGN OUT</button>'}
  else{h='<div class="at"><button class="'+(ACC.mode==='in'?'on':'')+'" data-a="min">LOG IN</button><button class="'+(ACC.mode==='up'?'on':'')+'" data-a="mup">CREATE ACCOUNT</button></div><input id="accE" type="email" placeholder="EMAIL" autocomplete="email" maxlength="120" value="'+esc(ACC.em)+'"><input id="accP" type="password" placeholder="PASSWORD (6+ CHARACTERS)" autocomplete="'+(ACC.mode==='up'?'new-password':'current-password')+'" maxlength="72">'+(ACC.msg?'<div class="am">'+esc(ACC.msg)+'</div>':'')+'<button class="ab go" data-a="go"'+(ACC.busy?' disabled':'')+'>'+(ACC.busy?'PLEASE WAIT...':ACC.mode==='up'?'CREATE ACCOUNT':'LOG IN')+'</button><div class="ai">AN ACCOUNT KEEPS WHAT YOU BUY SAFE, EVEN IF YOU CHANGE PHONES.</div>'}
  b.innerHTML=h}
+const SHOP={on:false,price:0,loaded:0,loading:0,err:0,buying:0,msg:''},PAYR={ref:'',busy:0};
+const apiBase=()=>RELAY.replace(/^ws/,'http'),naira=n=>'\u20A6'+(n|0).toLocaleString('en-NG');
+async function shopLoad(){if(SHOP.loading)return;SHOP.loading=1;SHOP.err=0;bunRender();try{const c=new AbortController(),t=setTimeout(()=>c.abort(),50000);const r=await fetch(apiBase()+'/shop',{signal:c.signal,cache:'no-store'});clearTimeout(t);const j=await r.json();SHOP.on=!!j.on;SHOP.price=j.price|0;SHOP.loaded=1}catch(e){SHOP.err=1}SHOP.loading=0;bunRender()}
+async function buyBundle(){if(SHOP.buying)return;SHOP.buying=1;SHOP.msg='';bunRender();try{if(!await accFresh()){SHOP.msg='PLEASE LOG IN AGAIN.';throw 0}const r=await fetch(apiBase()+'/checkout',{method:'POST',headers:{Authorization:'Bearer '+ACC.tok}}),j=await r.json().catch(()=>({}));if(r.ok&&j.url){try{localStorage.setItem('hr_payref',j.ref||'')}catch(e){}location.href=j.url;return}SHOP.msg=r.status===409?'YOU ALREADY OWN THIS BUNDLE.':r.status===429?'PLEASE WAIT A MOMENT AND TRY AGAIN.':r.status===401?'PLEASE LOG IN AGAIN.':'COULDN\u2019T START THE PAYMENT. TRY AGAIN.'}catch(e){if(!SHOP.msg)SHOP.msg='CAN\u2019T REACH THE SERVER. TRY AGAIN IN A MINUTE.'}SHOP.buying=0;bunRender()}
+async function payReturn(ref){if(PAYR.busy)return;PAYR.busy=1;PAYR.ref=ref;SHOP.msg='CONFIRMING YOUR PAYMENT...';$('acc').style.display='none';$('bun').style.display='flex';bunRender();let done=0;
+ for(let i=0;i<8&&!done;i++){if(!await accFresh()){SHOP.msg='LOG IN, THEN TAP \u201CCHECK MY PAYMENT\u201D. REFERENCE: '+ref;break}
+  try{const r=await fetch(apiBase()+'/verify?reference='+encodeURIComponent(ref),{headers:{Authorization:'Bearer '+ACC.tok}}),j=await r.json().catch(()=>({}));if(j.paid){done=1;await accSync();SHOP.msg='PAYMENT CONFIRMED! YOUR ITEMS ARE UNLOCKED.';PAYR.ref='';try{localStorage.removeItem('hr_payref')}catch(e){}break}if(r.status===401){SHOP.msg='PLEASE LOG IN, THEN TAP \u201CCHECK MY PAYMENT\u201D. REFERENCE: '+ref;break}}catch(e){}
+  bunRender();await new Promise(r=>setTimeout(r,i<2?2500:5000))}
+ if(!done&&/^CONFIRMING/.test(SHOP.msg))SHOP.msg='NOT CONFIRMED YET. IF YOU WERE CHARGED, TAP \u201CCHECK MY PAYMENT\u201D IN A MINUTE. REFERENCE: '+ref;PAYR.busy=0;bunRender()}
+function payReturnCheck(){try{const q=new URLSearchParams(location.search),ref=q.get('reference')||q.get('trxref');if(ref&&/^[A-Za-z0-9_-]{6,64}$/.test(ref)){q.delete('reference');q.delete('trxref');history.replaceState(null,'',location.pathname+(q.toString()?'?'+q.toString():''));payReturn(ref)}else{const p=localStorage.getItem('hr_payref');if(p)PAYR.ref=p}}catch(e){}}
 function bunRender(){const b=$('bunB');if(!b)return;const n=PBUN.items.filter(owns).length,all=n===PBUN.items.length,si=SKINS.findIndex(k=>k.prem==='ember_wraith');
- b.innerHTML='<div class="bart"><span>'+skSvg(SKINS[si])+'</span><span>'+gunSvg('solar',150,52)+'</span></div><h3>'+PBUN.n+'</h3><ul class="bl">'+BI.map(x=>'<li><b>'+x[0]+'</b> '+x[1]+'</li>').join('')+'</ul><div class="bn">ALL COSMETIC. SAME DAMAGE, SPEED AND HEALTH AS THE NORMAL ONES. YOU PAY FOR STYLE, NEVER POWER.</div>'+(all?'<div class="bown">\u2713 YOU OWN THIS BUNDLE</div>':!ACC.rt?'<button class="ab go" data-a="login">LOG IN TO BUY</button>':(n?'<div class="bn">YOU OWN '+n+' OF '+PBUN.items.length+'</div>':'')+'<button class="ab" disabled>PAYMENTS COMING SOON</button>')}
+ let act='';
+ if(all)act='<div class="bown">\u2713 YOU OWN THIS BUNDLE</div>';
+ else{const pr=SHOP.on?' \u00B7 '+naira(SHOP.price):'';
+  if(!ACC.rt)act='<button class="ab go" data-a="login">LOG IN TO BUY'+pr+'</button>';
+  else if(SHOP.on)act=(n?'<div class="bn">YOU OWN '+n+' OF '+PBUN.items.length+'</div>':'')+'<button class="ab go" data-a="buy"'+(SHOP.buying||PAYR.busy?' disabled':'')+'>'+(SHOP.buying?'OPENING SECURE PAYMENT...':'BUY FOR '+naira(SHOP.price))+'</button>';
+  else if(SHOP.loading&&!SHOP.loaded)act='<button class="ab" disabled>LOADING PRICE... (THE SERVER MAY BE WAKING UP)</button>';
+  else if(SHOP.err)act='<button class="ab" data-a="shop">COULDN\u2019T LOAD THE PRICE. TAP TO RETRY</button>';
+  else act='<button class="ab" disabled>PAYMENTS COMING SOON</button>'}
+ b.innerHTML='<div class="bart"><span>'+skSvg(SKINS[si])+'</span><span>'+gunSvg('solar',150,52)+'</span></div><h3>'+PBUN.n+'</h3>'+(SHOP.on&&!all?'<div class="bp">'+naira(SHOP.price)+'</div>':'')+'<ul class="bl">'+BI.map(x=>'<li><b>'+x[0]+'</b> '+x[1]+'</li>').join('')+'</ul><div class="bn">ALL COSMETIC. SAME DAMAGE, SPEED AND HEALTH AS THE NORMAL ONES. YOU PAY FOR STYLE, NEVER POWER.</div>'+'<div class="bact">'+(SHOP.msg?'<div class="am">'+esc(SHOP.msg)+'</div>':'')+(PAYR.ref&&!all&&!PAYR.busy?'<button class="ab" data-a="chk">CHECK MY PAYMENT</button>':'')+act+'</div><div class="ai">SECURE PAYMENT BY PAYSTACK. WE NEVER SEE YOUR CARD DETAILS.</div><div class="ai"><a href="legal.html" target="_blank" rel="noopener">TERMS, REFUNDS &amp; PRIVACY</a></div>'}
 function accOpen(){ACC.msg='';$('bun').style.display='none';$('acc').style.display='flex';accRender();if(ACC.rt)accSync()}
-function bunOpen(){$('acc').style.display='none';$('bun').style.display='flex';bunRender();if(ACC.rt)accSync()}
+function bunOpen(){$('acc').style.display='none';$('bun').style.display='flex';bunRender();if(ACC.rt)accSync();if(!SHOP.loaded&&!SHOP.loading)shopLoad()}
 function accInit(){const h=$('home');if(h&&!$('hpill'))h.insertAdjacentHTML('beforeend','<div id="hpill"><button id="hacc">LOG IN</button><button id="hbun">\u2605 BUNDLE</button></div>');
  if(!$('acc'))document.body.insertAdjacentHTML('beforeend','<div id="acc" class="mdl"><div class="mbox"><button class="mx" data-a="x">\u2715</button><h3>ACCOUNT</h3><div id="accB"></div></div></div><div id="bun" class="mdl"><div class="mbox"><button class="mx" data-a="x">\u2715</button><div id="bunB"></div></div></div>');
  $('hacc').onclick=accOpen;$('hbun').onclick=bunOpen;
@@ -355,10 +375,10 @@ function accInit(){const h=$('home');if(h&&!$('hpill'))h.insertAdjacentHTML('bef
   else if(a==='min'||a==='mup'){const e1=$('accE');if(e1)ACC.em=e1.value;ACC.mode=a==='min'?'in':'up';ACC.msg='';accRender()}
   else if(a==='go'){const em=$('accE').value.trim(),pw=$('accP').value;ACC.em=em;if(!/^\S+@\S+\.\S+$/.test(em)){ACC.msg='ENTER A VALID EMAIL.';accRender()}else if(pw.length<6){ACC.msg='PASSWORD MUST BE AT LEAST 6 CHARACTERS.';accRender()}else accAuth(ACC.mode,em,pw)}
   else if(a==='sync'){ACC.msg='UPDATING...';accRender();accSync().then(()=>{ACC.msg='UP TO DATE.';accRender()})}
-  else if(a==='bun')bunOpen();else if(a==='login')accOpen();else if(a==='out'){accOut();ACC.msg='';accRender()}return}
+  else if(a==='buy')buyBundle();else if(a==='shop')shopLoad();else if(a==='chk'&&PAYR.ref)payReturn(PAYR.ref);else if(a==='bun')bunOpen();else if(a==='login')accOpen();else if(a==='out'){accOut();ACC.msg='';accRender()}return}
   if(e.target.classList.contains('mdl')){$('acc').style.display='none';$('bun').style.display='none'}};
  $('acc').addEventListener('click',act);$('bun').addEventListener('click',act);
- accRefreshUI();if(ACC.rt)accSync();setInterval(()=>{accFresh()},240000)}
+ accRefreshUI();if(ACC.rt)accSync();setInterval(()=>{accFresh()},240000);payReturnCheck()}
 function feed(s){const d=document.createElement('div');d.textContent=s;$('kf').appendChild(d);setTimeout(()=>d.remove(),4500);while($('kf').children.length>4)$('kf').firstChild.remove()}
 function toast(s){const m=$('msg');m.textContent=s;m.style.opacity=1;mt=1.6}
 function dd(a,b,c,e){const o={x:a,y:b,w:c,h:e,k:'d',op:0,ot:0};obs.push(o);DRS.push(o)}
