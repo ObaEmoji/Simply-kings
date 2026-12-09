@@ -221,7 +221,23 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 #hnm.np{background:#6a1008;box-shadow:0 0 0 2px #ffb020,0 0 10px #ff6a1a;border-radius:3px;padding:0 5px;color:#ffe9a0}
 .bp{font-size:26px;font-weight:700;color:#ffd21a;margin:2px 0 6px}.ai a{color:#9ad;text-decoration:underline}
 .bact{position:sticky;bottom:-16px;background:#12081f;padding:6px 0 10px;margin-top:6px;box-shadow:0 -10px 12px #12081f}
+
+/* ---- SK splash ---- */
+#spl{position:fixed;inset:0;z-index:9999;background:radial-gradient(90% 70% at 50% 45%,#2c3248 0%,#1b1f30 55%,#101320 100%);display:flex;align-items:center;justify-content:center;transition:opacity 1s ease;touch-action:none}
+#spl.out{opacity:0;pointer-events:none}
+#spl .splw{position:relative;display:inline-block;padding:0 0 0 0}
+#spl .splm{overflow:hidden;padding:10px 14px 4px}
+#spl .spll{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:min(34vw,34vh,190px);line-height:.95;letter-spacing:-.02em;transform:translateY(105%) skewX(-8deg);opacity:0;filter:brightness(.15) blur(6px);background:linear-gradient(180deg,#ffd84a 0%,#ffb21e 55%,#e48a0c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:splrise 3.4s cubic-bezier(.16,.8,.24,1) .5s forwards}
+@keyframes splrise{0%{transform:translateY(105%) skewX(-8deg);opacity:0;filter:brightness(.15) blur(6px)}35%{opacity:1}100%{transform:translateY(0) skewX(-8deg);opacity:1;filter:brightness(1) blur(0) drop-shadow(0 0 18px rgba(255,190,40,.35))}}
+#spl .splg{position:absolute;left:0;right:0;bottom:-6px;height:70%;background:linear-gradient(0deg,#101320 10%,#10132000 100%);pointer-events:none;animation:splfog 3.4s ease-out .5s forwards}
+@keyframes splfog{to{opacity:0;transform:translateY(40%)}}
+#spl .splt{position:relative;height:4px;width:118%;margin:12px 0 0 0;opacity:0;animation:splfade .6s ease 3.2s forwards}
+@keyframes splfade{to{opacity:1}}
+#spl .splb{position:absolute;left:0;top:0;height:100%;width:0;background:#ffe14a;box-shadow:0 0 10px #ffe14a,0 0 22px #ffb21e88;border-radius:2px}
+#spl .splb:after{content:"";position:absolute;right:0;top:-3px;width:16px;height:10px;background:radial-gradient(closest-side,#fff,#ffe14a00);}
 </style></head><body>
+<div id="spl"><div class="splw"><div class="splm"><span class="spll">SK</span><div class="splg"></div></div><div class="splt"><div class="splb" id="splb"></div></div></div></div>
+
 <canvas id="c"></canvas>
 <div id="hud"><div class="r"><span id="al"></span><span id="zn"></span><span id="bg"></span></div>
 <div class="bar"><i id="hp"></i></div><div class="bar b2"><i id="ar"></i></div><div id="wp"></div></div>
@@ -1524,4 +1540,22 @@ init();requestAnimationFrame(loop);showHome();
 
 
 accInit();
-</script></body></html>
+</script>
+<script>
+// SK splash: ~20s total. Change SPLASH_MS to make it shorter/longer.
+(function(){
+  const SPLASH_MS=20000, START=3400, END=SPLASH_MS-1800;
+  const el=document.getElementById('spl'), bar=document.getElementById('splb'); if(!el||!bar) return;
+  // loading-style progress: uneven bursts and pauses, ends a little past the K
+  const keys=[[0,0],[.12,.10],[.22,.12],[.34,.38],[.46,.41],[.58,.70],[.70,.74],[.82,.93],[.92,.96],[1,1]];
+  const prog=t=>{for(let i=1;i<keys.length;i++){const a=keys[i-1],b=keys[i];if(t<=b[0]){const k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(k*k*(3-2*k))}}return 1};
+  const t0=performance.now();
+  (function tick(now){
+    const e=now-t0, t=Math.min(1,Math.max(0,(e-START)/(END-START)));
+    bar.style.width=(prog(t)*100)+'%';
+    if(e<SPLASH_MS-1000) return requestAnimationFrame(tick);
+    el.classList.add('out'); setTimeout(()=>el.remove(),1100);
+  })(t0);
+})();
+</script>
+</body></html>
