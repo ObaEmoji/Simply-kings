@@ -637,7 +637,8 @@ function tlDraw(f,k){ctx.save();ctx.globalAlpha=1-k;ctx.strokeStyle='#b99cff';ct
 function feed(s){const d=document.createElement('div');d.textContent=s;$('kf').appendChild(d);setTimeout(()=>d.remove(),4500);while($('kf').children.length>4)$('kf').firstChild.remove()}
 function toast(s){const m=$('msg');m.textContent=s;m.style.opacity=1;mt=1.6}
 function dd(a,b,c,e){const o={x:a,y:b,w:c,h:e,k:'d',op:0,ot:0};obs.push(o);DRS.push(o)}
-function bld(x,y,w,h){const t=22,dw=70,ds=[0,1,2,3].sort(()=>Math.random()-.5).slice(0,2+(Math.random()<.5?1:0));
+function shuf4(){const a=[0,1,2,3];for(let i=3;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a} /* same result on every browser engine (Array.sort with a random comparator is NOT) */
+function bld(x,y,w,h){const t=22,dw=70,ds=shuf4().slice(0,2+(Math.random()<.5?1:0));
  for(let s=0;s<4;s++){const hz=s<2,L=hz?w:h,d=ds.includes(s)?R(t+10,L-t-dw-10):-1,bx=hz?x:(s===2?x:x+w-t),by=hz?(s===0?y:y+h-t):y,sg=(a,b,c,e)=>{if(c>2&&e>2)obs.push({x:a,y:b,w:c,h:e,k:'w'})};
   if(d<0)sg(bx,by,hz?w:t,hz?t:h);else if(hz){sg(bx,by,d,t);sg(bx+d+dw,by,L-d-dw,t);dd(bx+d,by,dw,t)}else{sg(bx,by,t,d);sg(bx,by+d+dw,t,L-d-dw);dd(bx,by+d,t,dw)}}
  fl.push({x,y,w,h});bl.push({x,y,w,h});for(let i=0;i<3;i++)lootIn.push({x:x+R(t+20,w-t-20),y:y+R(t+20,h-t-20)})}
