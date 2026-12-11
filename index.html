@@ -599,7 +599,7 @@ function bunRender(){const b=$('bunB');if(!b)return;const BB=BSEL?XBUN:PBUN,BL=B
   else if(SHOP.loading&&!SHOP.loaded)act='<button class="ab" disabled>LOADING PRICE... (THE SERVER MAY BE WAKING UP)</button>';
   else if(SHOP.err)act='<button class="ab" data-a="shop">COULDN\u2019T LOAD THE PRICE. TAP TO RETRY</button>';
   else act='<button class="ab" disabled>PAYMENTS COMING SOON</button>'}
- b.innerHTML='<div class="btabs"><button class="bt'+(BSEL?'':' on')+'" data-a="bt0">EMBER</button><button class="bt'+(BSEL?' on':'')+'" data-a="bt1">CHRISTMAS</button></div><h3>'+BB.n+'</h3>'+(SHOP.on&&!all?'<div class="bp">'+naira(SHOP.price)+'</div>':'')+'<canvas id="bpv" width="560" height="560"></canvas><div id="bpt"></div><div id="bpg">'+BL.map((x,i)=>'<button data-i="'+i+'" aria-label="'+esc(x[0])+'"><canvas width="120" height="120"></canvas></button>').join('')+'</div><div class="bn">'+(BSEL?'THE XMAS RIFLE HITS HARDER (16 DAMAGE VS 11 FOR THE AR) AND HOLDS 50 ROUNDS. EVERYTHING ELSE IS COSMETIC.':'ALL COSMETIC. SAME DAMAGE, SPEED AND HEALTH AS THE NORMAL ONES. YOU PAY FOR STYLE, NEVER POWER.')+'</div>'+'<div class="bact">'+(SHOP.msg?'<div class="am">'+esc(SHOP.msg)+'</div>':'')+(PAYR.ref&&!all&&!PAYR.busy?'<button class="ab" data-a="chk">CHECK MY PAYMENT</button>':'')+act+'</div><div class="ai">SECURE PAYMENT BY PAYSTACK. WE NEVER SEE YOUR CARD DETAILS.</div><div class="ai"><a href="legal.html" target="_blank" rel="noopener">TERMS, REFUNDS &amp; PRIVACY</a></div>';bpvInit()}
+ b.innerHTML='<div class="btabs"><button class="bt'+(BSEL?'':' on')+'" data-a="bt0">EMBER</button><button class="bt'+(BSEL?' on':'')+'" data-a="bt1">CHRISTMAS</button></div><h3>'+BB.n+'</h3>'+(SHOP.on&&!all?'<div class="bp">'+naira(SHOP.price)+'</div>':'')+'<canvas id="bpv" width="560" height="560"></canvas><div id="bpt"></div><div id="bpg">'+bpvList().map((x,i)=>'<button data-i="'+i+'" aria-label="'+esc(x[0])+'"><canvas width="120" height="120"></canvas></button>').join('')+'</div><div class="bn">'+(BSEL?'THE XMAS RIFLE HITS HARDER (16 DAMAGE VS 11 FOR THE AR) AND HOLDS 50 ROUNDS. EVERYTHING ELSE IS COSMETIC.':'ALL COSMETIC. SAME DAMAGE, SPEED AND HEALTH AS THE NORMAL ONES. YOU PAY FOR STYLE, NEVER POWER.')+'</div>'+'<div class="bact">'+(SHOP.msg?'<div class="am">'+esc(SHOP.msg)+'</div>':'')+(PAYR.ref&&!all&&!PAYR.busy?'<button class="ab" data-a="chk">CHECK MY PAYMENT</button>':'')+act+'</div><div class="ai">SECURE PAYMENT BY PAYSTACK. WE NEVER SEE YOUR CARD DETAILS.</div><div class="ai"><a href="legal.html" target="_blank" rel="noopener">TERMS, REFUNDS &amp; PRIVACY</a></div>';bpvInit()}
 /* ===== BUNDLE LIVE PREVIEW ===== */
 let BPI=0,BPR=0,BPT0=0;const BPG={};
 function bpvGun(k){if(!BPG[k]){const m=new Image();let v=gunSvg(k,230,90);if(!v.includes('xmlns'))v=v.replace('<svg','<svg xmlns="http://www.w3.org/2000/svg"');if(!/ width=/.test(v.split('>')[0]))v=v.replace('<svg','<svg width="230" height="90"');m.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(v);BPG[k]=m}return BPG[k]}
@@ -617,11 +617,21 @@ function bpvDraw(c,i,t){const old=ctx,oT=T,x=BSEL,W=c.width,u=W/280,k=(t%2)/1.5,
   else if(i===3){if(k<.5){at(4,40+200*k,200-120*k);(x?snowGr:emGr)({x:0,y:0,vx:60,vy:-30,t:1})}else if(fire){at(1.3);(x?sbBurst:egDraw)({x:0,y:0},(k-.5)*2)}}
   else if(i===4){if(x){at(5);drawBox({x:0,y:0,gift:1,it:[1,2,3]})}else{const p=1+Math.max(0,.4-k)*1.5;at(p);ctx.fillStyle='rgba(255,110,20,.22)';ctx.beginPath();ctx.arc(0,0,76,0,TAU);ctx.fill();ctx.strokeStyle=t%4<2?'#ffb020':'#ff3a1a';ctx.lineWidth=12;ctx.lineCap='round';ctx.beginPath();for(const[a,b]of[[-1,-1],[1,-1],[-1,1],[1,1]]){ctx.moveTo(a*26,b*26);ctx.lineTo(a*64,b*64)}ctx.stroke()}}
   else if(i===5){at(4);tagTx('YOUR NAME',0,4,'#fff',x?2:1)}
+  else if(i===7)bpvExec(t,id,at);
   else{at(5);const st=k<.5?k*2:0;man({wp:'knife',kf:x?2:1,stab:st});if(!x&&st){ctx.strokeStyle='rgba(255,'+(120+st*100|0)+',30,'+(1-st)+')';ctx.lineWidth=5;ctx.beginPath();ctx.arc(0,0,27,-2.6,-2.6+st*2.4);ctx.stroke()}}
   ctx.restore()}catch(e){console.warn('preview',e)}finally{ctx=old;T=oT}}
-function bpvInit(){const g=$('bpg'),L=BSEL?XBI:BI;if(!g)return;
+function bpvList(){return(BSEL?XBI:BI).concat([BSEL?['SLEIGH EXECUTION','COMES WITH EVIL SANTA. CANDY CANE THROUGH THE BACK, THEN THE SLEIGH RUNS THEM OVER.']:['EMBER CHAIN EXECUTION','COMES WITH EMBER WRAITH. A FLAME CHAIN DRAGS THEM IN AND TAKES THEIR HEAD.']])}
+// plays the real execution drawing on a stand-in, without running any match logic
+function bpvExec(t,id,at){const x=BSEL,me=P,foe={shirt:'#ececec',pants:'#2a2a2e',hair:'#151515'},e={x:30,y:0,r:12};
+ const q={k:x?'s':'e',t:t%(x?2.6:4.4),h:0,j:1,e:e};
+ if(x){q.h=q.t<.5?0:q.t<XSS?1:q.t<XSS+XSD/XSV?2:3;if(q.h){q.ax=e.x;q.ay=e.y}if(q.h>1){q.da=1.5708;q.sx=e.x;q.sy=e.y-XSD}}
+ else{q.h=q.t<XEG?0:q.t<XER?1:2;if(q.h){q.d0=64;e.x=-34+64-30*Math.min(1,Math.max(0,(q.t-.7)/.5))}if(q.h===2){q.a=0;q.ex=e.x;q.ey=0;q.o=foe}}
+ P={x:-34,y:0,ang:0,r:12,xq:q,fc:0,dead:0};
+ try{at(x?2.3:2.1,140,x?140:175);if(q.h<(x?3:2))person(e.x,e.y,Math.PI,Object.assign({wp:'knife'},foe));
+  person(P.x+xqO(),0,0,Object.assign({},skO(id),{wp:'knife',kf:x?2:1}));xsDraw();xeDraw()}finally{P=me}}
+function bpvInit(){const g=$('bpg'),L=bpvList();if(!g)return;
  const pick=i=>{BPI=i;BPT0=performance.now();$('bpt').innerHTML='<b>'+L[i][0]+'</b><br>'+L[i][1];[...g.children].forEach((q,n)=>q.className=n===i?'on':'')};
- [...g.children].forEach((q,i)=>{bpvDraw(q.firstChild,i,i===3?.4:i===1?3:.3);if(i===1){const m=bpvGun(BSEL?'xmas':'solar');m.onload=()=>bpvDraw(q.firstChild,1,1.7)}
+ [...g.children].forEach((q,i)=>{bpvDraw(q.firstChild,i,i===7?(BSEL?.6:1.4):i===3?.4:i===1?3:.3);if(i===1){const m=bpvGun(BSEL?'xmas':'solar');m.onload=()=>bpvDraw(q.firstChild,1,1.7)}
   q.onclick=()=>{pick(i);try{if(i===1||i===3)snd(BSEL?'xt':'phx',.5)}catch(e){}}});
  pick(BPI);cancelAnimationFrame(BPR);
  const run=n=>{const c=$('bpv');if(!c||$('bun').style.display==='none')return;bpvDraw(c,BPI,Math.max(0,n-BPT0)/1000);BPR=requestAnimationFrame(run)};BPR=requestAnimationFrame(run)}
