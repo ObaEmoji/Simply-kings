@@ -914,7 +914,8 @@ for(let i=0;i<3;i++){let q;do{q=vp(10)}while(q.x>740||q.y>740);loot.push({x:q.x,
 sk=[];GS=[];CL=[];DG=[];SM=[];BR=[];RH=[];HB=[];FP=[];DR=null;bx=[];CB=null;dgtReset();bul=[];gr=[];fx=[];T=0;CAM=null;tr=[];gs=[];for(let i=0,n=0;i<900&&n<150;i++){const x=R(60,MW-60),y=R(60,MH-60);if(!hitO(x,y,24,false)&&(TD||!trkNear(x,y,80))&&!fl.some(f=>x>f.x-24&&x<f.x+f.w+24&&y>f.y-24&&y<f.y+f.h+24)){tr.push({x,y,s:R(.8,1.3)});n++}}for(let i=0;i<1000;i++)gs.push({x:R(0,MW),y:R(0,MH),w:R(3,9),h:R(2,5),c:Math.random()<.5?'rgba(255,255,255,.07)':'rgba(0,0,0,.07)'});zone={x:MW/2,y:MH/2,r:MW*.72};if(TD)tdInit()}
 const cap=()=>3+4*P.bp,used=()=>P.g+P.m+P.pl;
 function hurt(t,d){if(NET.mute)return;if(t.rp){if(t.dc)return;t.qd=(t.qd||0)+d;return}if(NET.g&&t!==P&&t.id!=null){ngHit(t,d);return}if(t===P&&P.inv>0)return;if(t===P){snd('hurt',.8);P.st.tk=(P.st.tk|0)+d;P.st.th=(P.st.th|0)+1}if(t.ar>0){const a=Math.min(t.ar,d*.7);t.ar-=a;d-=a}t.hp-=d;if(t===P)P.hit=.25}
-function pick(l,fo){if(l.k==='tag'){if(P.dead||DGT.have)return false;DGT.have=l;toast('DOG TAG! TAP SCAN TAG');snd('pick');return true}if(l.k==='ammo'&&l.g==='any'){const G=P.w.filter(w=>w.g);if(!G.length)return false;for(const w of G)w.am+=(GMS[w.g]*MM[w.r|0]|0)*2;toast('+AMMO');snd('pick');return true}if(l.k==='ammo'){const ex=P.w.find(w=>w.g===l.g);if(!ex){toast('NO '+GUN[l.g].n+' TO USE THIS AMMO');return false}ex.am+=l.c;toast('+AMMO '+GUN[l.g].n);snd('pick');return true}
+const ACAP=g=>g==='solar'||g==='xmas'||g==='dragon'?400:Infinity;
+function pick(l,fo){if(l.k==='tag'){if(P.dead||DGT.have)return false;DGT.have=l;toast('DOG TAG! TAP SCAN TAG');snd('pick');return true}if(l.k==='ammo'&&l.g==='any'){const G=P.w.filter(w=>w.g&&w.am<ACAP(w.g));if(!G.length)return false;for(const w of G)w.am=Math.min(ACAP(w.g),w.am+(GMS[w.g]*MM[w.r|0]|0)*2);toast('+AMMO');snd('pick');return true}if(l.k==='ammo'){const ex=P.w.find(w=>w.g===l.g);if(!ex){toast('NO '+GUN[l.g].n+' TO USE THIS AMMO');return false}ex.am+=l.c;toast('+AMMO '+GUN[l.g].n);snd('pick');return true}
  if(l.k==='gun'){const d=GUN[l.g],ex=P.w.find(w=>w.g===l.g);
   if(ex){ex.am+=l.am!=null?l.am+l.mg:d.am;toast('+AMMO '+d.n);return true}
   const ms=GMS[l.g]*MM[l.r|0]|0,nw={g:l.g,n:d.n,r:l.r|0,mg:l.mg!=null?l.mg:ms,am:l.am!=null?l.am:d.am-ms};
@@ -1194,6 +1195,7 @@ function upd(dt){if(st==='drop')return drp(dt);T+=dt;if(SHK>0)SHK=Math.max(0,SHK
  if(P.jt<=0&&!P.rdr&&hitO(P.x,P.y,P.r,false))P.jt=.05;
  let tg=null,td=1e9;for(const e of en){if(e.hp<=0)continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<td&&d<600&&los(P,e)){td=d;tg=e}}
  if(MZ()&&DRG&&DRG.hp>0&&!P.dead){const dd=Math.hypot(DRG.x-P.x,DRG.y-P.y)-DRG.r;if(dd<td&&dd<600&&los(P,DRG)){td=dd;tg=DRG}}
+ for(const x of P.w)if(x.am>ACAP(x.g))x.am=ACAP(x.g);
  const w=P.w[P.cur],gd=w.g?GUN[w.g]:null;
  if(tg&&((gd&&td<gd.rg)||td<60))P.ang=Math.atan2(tg.y-P.y,tg.x-P.x);
  else if(l>.1)P.ang+=turn(angd(Math.atan2(my,mx),P.ang),12*dt);
@@ -1309,7 +1311,7 @@ const XD_T=30;
 function xdHold(e){if(e.xd>0)return true;if(e.xdx||e.hp>0||e.by!=='p'||e.rp||e.inv===2||NET.on||TD||P.dead)return false;e.xd=XD_T;e.dn=1;e.hp=0;e.a=0;e.bn=0;e.frz=0;feed('YOU DOWNED '+e.nm);return true}
 function xdTick(dt){for(const e of en)if(e.xd>0){e.xd-=dt;e.hp=0;e.dn=1;e.a=0;if(e.xd<=0){e.xd=0;e.xdx=1}}}
 function xdNear(){if(st!=='play'||P.dead||P.dn>0||P.frz>0||P.veh||P.rdr||P.xq||NET.on)return null;let b=null,bd=52;for(const e of en){if(!(e.xd>0))continue;const d=Math.hypot(e.x-P.x,e.y-P.y);if(d<bd){bd=d;b=e}}return b}
-function xqKind(){try{if(SKINS[skCur()].prem==='ember_wraith')return'e';if(eqv('f')==='candy'||SKINS[skCur()].prem==='xmas_santa')return's'}catch(x){}return'h'}
+function xqKind(){try{if(SKINS[skCur()].prem==='ember_wraith')return'e';if(SKINS[skCur()].prem==='xmas_santa')return's'}catch(x){}return'h'}
 function xdDo(){const e=xdNear();if(!e)return;P.xq={e:e,t:0,h:0,k:xqKind(),j:0};P.ang=Math.atan2(e.y-P.y,e.x-P.x);revealP()}
 function xdMark(e){const t=Math.max(0,e.xd/XD_T),p=.55+.45*Math.sin(T*8);ctx.save();ctx.globalAlpha=1;ctx.strokeStyle='rgba(255,59,59,'+p+')';ctx.lineWidth=2.5;ctx.beginPath();ctx.arc(e.x,e.y,20,0,TAU);ctx.stroke();ctx.fillStyle='#000';ctx.fillRect(e.x-14,e.y-31,28,4);ctx.fillStyle='#ff9a3a';ctx.fillRect(e.x-14,e.y-31,28*t,4);ctx.fillStyle='#fff';ctx.strokeStyle='#000';ctx.lineWidth=3;ctx.font='bold 11px sans-serif';ctx.textAlign='center';ctx.strokeText('DOWN',e.x,e.y-35);ctx.fillText('DOWN',e.x,e.y-35);ctx.restore()}
 /* headbutt execution: wind up, slam the downed enemy 4 times, last one breaks his head */
