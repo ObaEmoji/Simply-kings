@@ -1,6 +1,14 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>Hunter Royale</title>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e0a18">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Hunter Royale">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+
 <style>
 :root{--bg:#1c1d20;--ink:#fff;--red:#e3153b}
 html,body{margin:0;height:100%;background:var(--bg);overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;font-family:Impact,"Arial Black",sans-serif;color:var(--ink);box-sizing:border-box}
@@ -262,7 +270,41 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 .mzd.nw{color:#fff;background:#2a2410;outline:1px solid #ffd23a}.mzd.nw b{color:#ffd23a}
 .mzdc{margin:8px 0;padding:6px 8px;background:#0008;border:2px solid #000;font:12px system-ui,sans-serif;text-align:left;color:#cfd2d8}
 .mzcb{display:block;font:11px system-ui,sans-serif;color:#8c909a;margin-top:2px}
-</style><style>#bpv{position:static;height:auto;display:block;width:min(280px,72vw);aspect-ratio:1;margin:8px auto;background:#1f2a22;border:3px solid #ffb020;border-radius:50%}#bpt{min-height:58px;margin:0 0 8px;font:13px/1.4 system-ui,sans-serif;text-align:center}#bpt b{color:#ffb040;font-size:17px}#bpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#bpg button{padding:2px;background:#1f2a22;border:2px solid #4a3a6a}#bpg button.on{border-color:#ffe14a}#bpg canvas{position:static;height:auto;width:100%;aspect-ratio:1;display:block}</style></head><body>
+</style><style>#bpv{position:static;height:auto;display:block;width:min(280px,72vw);aspect-ratio:1;margin:8px auto;background:#1f2a22;border:3px solid #ffb020;border-radius:50%}#bpt{min-height:58px;margin:0 0 8px;font:13px/1.4 system-ui,sans-serif;text-align:center}#bpt b{color:#ffb040;font-size:17px}#bpg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:8px}#bpg button{padding:2px;background:#1f2a22;border:2px solid #4a3a6a}#bpg button.on{border-color:#ffe14a}#bpg canvas{position:static;height:auto;width:100%;aspect-ratio:1;display:block}</style><style id="landscape-ui">
+/* Landscape layout: HUD top-left, controls in an arc under the right thumb, side safe-areas respected */
+@media (orientation:landscape) and (max-height:640px){
+:root{--L:env(safe-area-inset-left,0px);--R:env(safe-area-inset-right,0px);--T:env(safe-area-inset-top,0px);--B:env(safe-area-inset-bottom,0px)}
+#hud{right:auto;width:min(270px,34vw);padding:calc(var(--T) + 6px) 0 0 calc(var(--L) + 10px);font-size:13px}
+#hud .r{padding-right:0}
+#mm{left:calc(var(--L) + 10px);top:calc(var(--T) + 92px);width:84px;height:84px}
+#sb{left:calc(var(--L) + 104px);top:calc(var(--T) + 98px);width:56px;height:56px}
+#wb{left:calc(var(--L) + 10px);bottom:calc(var(--B) + 8px)}
+#gear{right:calc(var(--R) + 8px)}
+#mic{right:calc(var(--R) + 44px)}#sbt{right:calc(var(--R) + 80px)}
+#kf{right:calc(var(--R) + 120px);top:calc(var(--T) + 6px);font-size:12px;max-width:220px}
+#msg{top:20%;font-size:20px}
+#lb{right:calc(var(--R) + 275px);top:12%;width:190px;max-height:62vh}
+#dgb{top:12%}
+#sbd{width:min(70vw,520px);top:8%;max-height:84vh}
+.pn{width:min(80vw,460px)}
+#ov p{max-width:520px}
+#btns button[data-a=jump]{width:66px;height:66px;right:calc(var(--R) + 16px);bottom:calc(var(--B) + 56px)}
+#btns button[data-a=slide]{width:56px;height:56px;right:calc(var(--R) + 96px);bottom:calc(var(--B) + 24px)}
+#btns button[data-a=nade]{width:52px;height:52px;right:calc(var(--R) + 104px);bottom:calc(var(--B) + 92px)}
+#btns button[data-a=med]{width:50px;height:50px;right:calc(var(--R) + 16px);bottom:calc(var(--B) + 132px)}
+#btns button[data-a=swap]{width:48px;height:48px;right:calc(var(--R) + 176px);bottom:calc(var(--B) + 30px)}
+#btns button[data-a=plate]{width:50px;height:50px;right:calc(var(--R) + 172px);bottom:calc(var(--B) + 96px)}
+#btns #sw{right:calc(var(--R) + 244px);bottom:calc(var(--B) + 84px)}
+#btns #bd{right:calc(var(--R) + 104px);bottom:calc(var(--B) + 152px)}
+#btns #sct{right:calc(var(--R) + 96px);bottom:calc(var(--B) + 156px)}
+#btns #hg{right:calc(var(--R) + 176px);bottom:calc(var(--B) + 160px)}
+#btns #ea{right:calc(var(--R) + 100px);bottom:calc(var(--B) + 228px)}
+#btns #ve,#btns #ab{right:calc(var(--R) + 16px);bottom:calc(var(--B) + 194px)}
+#btns #xb{right:calc(var(--R) + 178px);bottom:calc(var(--B) + 232px)}
+.ws{width:66px;height:38px}
+}
+</style>
+</head><body>
 <div id="spl"><div class="splw"><div class="splm"><span class="spll">SK</span><div class="splg"></div></div><div class="splt"><div class="splb" id="splb"></div></div></div></div>
 
 <canvas id="c"></canvas>
@@ -2584,5 +2626,10 @@ accInit();
     el.classList.add('out'); setTimeout(()=>el.remove(),1100);
   })(t0);
 })();
+</script>
+<script>
+if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+// Auto-landscape: on the first tap, go fullscreen and lock to landscape (works on Android; iOS Safari does not allow it).
+addEventListener('pointerdown',function f(){try{const d=document.documentElement,o=screen.orientation;const lock=()=>{if(o&&o.lock)o.lock('landscape').catch(()=>{})};if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(lock).catch(lock);else lock()}catch(e){}removeEventListener('pointerdown',f)},{once:true});
 </script>
 </body></html>
