@@ -2630,6 +2630,6 @@ accInit();
 <script>
 if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
 // Auto-landscape: on the first tap, go fullscreen and lock to landscape (works on Android; iOS Safari does not allow it).
-addEventListener('pointerdown',function f(){try{const d=document.documentElement,o=screen.orientation;const lock=()=>{if(o&&o.lock)o.lock('landscape').catch(()=>{})};if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(lock).catch(lock);else lock()}catch(e){}removeEventListener('pointerdown',f)},{once:true});
+addEventListener('pointerup',function f(){try{const d=document.documentElement,o=screen.orientation;const lock=()=>{if(o&&o.lock)o.lock('landscape').catch(()=>{})};if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(lock).catch(lock);else lock()}catch(e){}removeEventListener('pointerup',f)},{once:true});
 </script>
 </body></html>
