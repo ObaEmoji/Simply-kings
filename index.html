@@ -311,7 +311,7 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 <div id="hud"><div class="r"><span id="al"></span><span id="zn"></span><span id="bg"></span></div>
 <div class="bar"><i id="hp"></i></div><div class="bar b2"><i id="ar"></i></div><div id="wp"></div></div>
 <canvas id="mm" width="208" height="208"></canvas><div id="kf"></div><div id="lb"></div><button id="sb"></button><div id="wb"></div><button id="mic">MIC</button><button id="sbt">SCORE</button><div id="sbd"></div><button id="gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
-<div id="st"><div class="pn"><h2>SETTINGS</h2><div class="sr">CONTROLS</div><button id="lec" style="font:inherit;padding:10px 14px;background:#ffe14a;border:2px solid #000;color:#000;width:100%">ARRANGE CONTROLS</button><div class="sr">MODE (50 PLAYERS)</div><div class="op" data-k="md"><button data-v="duo">DUO</button><button data-v="solo">SOLO</button></div><div class="sr">AI DIFFICULTY</div><div class="op" data-k="df"><button data-v="easy">EASY</button><button data-v="normal">NORMAL</button><button data-v="hard">HARD</button><button data-v="hell">HELL</button></div><div class="sr">VOICE CHAT</div><div class="op" data-k="vc"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">OPERATOR VOICE</div><div class="op" data-k="ov"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">SOUND</div><div class="op" data-k="sn"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">MUSIC</div><div class="op" data-k="mu"><button data-v="1">ON</button><button data-v="0">OFF</button></div><p>Difficulty applies from your next match.</p><button id="cl">CLOSE</button></div></div><div id="mp" style="position:fixed;inset:0;z-index:7;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div id="mph" style="font-size:16px;text-shadow:0 2px 0 #000"></div><canvas id="mpc" style="position:static;border:3px solid #000"></canvas><div><button id="mpr" style="font:inherit;padding:10px 16px;background:#ffe14a;border:2px solid #000">RANDOM DROP</button> <button id="mpx" style="font:inherit;padding:10px 20px;background:#e3153b;color:#fff;border:2px solid #000">CLOSE</button></div></div><div id="le"><span id="lts">DRAG A CONTROL TO MOVE IT</span><button id="lsm">SMALLER</button><button id="lbg">BIGGER</button><button id="lrs" class="r">RESET</button><button id="ldn" class="d">DONE</button></div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap"><style>
+<div id="st"><div class="pn"><h2>SETTINGS</h2><div class="sr">CONTROLS</div><button id="lec" style="font:inherit;padding:10px 14px;background:#ffe14a;border:2px solid #000;color:#000;width:100%">ARRANGE CONTROLS</button><div class="sr">AI DIFFICULTY</div><div class="op" data-k="df"><button data-v="easy">EASY</button><button data-v="normal">NORMAL</button><button data-v="hard">HARD</button><button data-v="hell">HELL</button></div><div class="sr">VOICE CHAT</div><div class="op" data-k="vc"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">OPERATOR VOICE</div><div class="op" data-k="ov"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">SOUND</div><div class="op" data-k="sn"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">MUSIC</div><div class="op" data-k="mu"><button data-v="1">ON</button><button data-v="0">OFF</button></div><p>Difficulty applies from your next match.</p><button id="cl">CLOSE</button><div id="xm" style="display:none;margin-top:14px"><button id="xmb" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">EXIT MATCH</button><div id="xmc" style="display:none;text-align:center"><p style="margin:6px 0">ARE YOU SURE?</p><div style="display:flex;gap:8px"><button id="xmy" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">YES</button><button id="xmn" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#2b2d33">NO</button></div></div></div></div></div><div id="mp" style="position:fixed;inset:0;z-index:7;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div id="mph" style="font-size:16px;text-shadow:0 2px 0 #000"></div><canvas id="mpc" style="position:static;border:3px solid #000"></canvas><div><button id="mpr" style="font:inherit;padding:10px 16px;background:#ffe14a;border:2px solid #000">RANDOM DROP</button> <button id="mpx" style="font:inherit;padding:10px 20px;background:#e3153b;color:#fff;border:2px solid #000">CLOSE</button></div></div><div id="le"><span id="lts">DRAG A CONTROL TO MOVE IT</span><button id="lsm">SMALLER</button><button id="lbg">BIGGER</button><button id="lrs" class="r">RESET</button><button id="ldn" class="d">DONE</button></div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap"><style>
 #home{background:#e4e2e1;color:#17090b;font-style:normal;font-family:Anton,Impact,sans-serif}
 #hstg{position:absolute;inset:0;width:auto;height:auto;overflow:auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 16px;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "title" "art" "menu" "skins";max-width:1280px;margin:0 auto}
 #hstg button{position:static;font:inherit;cursor:pointer;color:inherit}
@@ -383,10 +383,11 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 <div id="loMain"><div id="loPrev"></div><div id="loGrid"></div></div>
 <div id="loPick"><div class="lop"><button id="loPB" class="bkb" aria-label="Back">&#8592;</button><b id="loPT"></b></div><div id="loPG"></div></div></div></div>
 <div id="cs"><div class="w">
-<div class="hd"><button id="bkC" class="bkb" aria-label="Back">&#8592;</button><div class="tt">SELECT YOUR CLASS</div><div class="gm">HUNTER ROYALE</div></div>
+<div class="hd"><button id="bkC" class="bkb" aria-label="Back">&#8592;</button><div class="tt">SELECT YOUR DOMAIN</div><div class="gm">HUNTER ROYALE</div></div>
 <div id="csel"><div id="cic"></div><div id="crl"></div><div id="cnm"></div></div>
-<div id="cinf"><div class="lb">CLASS SKILL</div><div id="cds"></div><div id="cst"><div><i>USES</i><span id="cs1"></span></div><div><i>LASTS</i><span id="cs2"></span></div><div><i>REFILL</i><span id="cs3"></span></div></div></div>
+<div id="cinf"><div class="lb">DOMAIN SKILL</div><div id="cds"></div><div id="cst"><div><i>USES</i><span id="cs1"></span></div><div><i>LASTS</i><span id="cs2"></span></div><div><i>REFILL</i><span id="cs3"></span></div></div></div>
 <div id="cgrid"></div><div id="ld"></div>
+<div id="cmd" class="op" style="padding:6px 0"><button data-v="duo">DUO</button><button data-v="solo">SOLO</button></div>
 <div class="ft" style="display:flex;gap:10px;align-items:stretch"><button id="cback">BACK</button><button id="cdrop" style="flex:1">DROP IN</button></div>
 </div></div>
 <div id="ov"><h1 id="t">HUNTER ROYALE</h1>
@@ -1044,7 +1045,7 @@ function bkSign(b){ctx.save();ctx.textAlign='center';ctx.lineJoin='round';const 
  ctx.font='bold 44px Impact,sans-serif';ctx.lineWidth=6;ctx.strokeStyle='#111';ctx.strokeText('BANK',cx+22,cy+12);ctx.fillStyle='#ffd21a';ctx.fillText('BANK',cx+22,cy+12);
  ctx.font='bold 14px Impact,sans-serif';ctx.lineWidth=3;ctx.strokeText('CASH  -  VAULT',cx,cy+38);ctx.fillStyle='#fff';ctx.fillText('CASH  -  VAULT',cx,cy+38);ctx.restore()}
 /* ===== NEW LOADOUT (multiplayer): class, guns, bombs, skin, 7 saved loadouts; pops up for 5s after every death ===== */
-const GKS=['nade','cluster','nova','smoke'],EQI={nade:{n:'FRAG GRENADE',s:'2 · BIG BLAST'},cluster:{n:'CLUSTER GRENADE',s:'2 · SPLITS IN 5'},nova:{n:'NOVA GAS',s:'2 · TOXIC CLOUD'},smoke:{n:'SMOKE BOMB',s:'2 · HIDES YOU'},med:{n:'MED KITS',s:'2 · HEAL'},plate:{n:'ARMOR PLATES',s:'2 · ARMOR'}},LKN={c:'CLASS',p:'PRIMARY',s:'SECONDARY',e:'EQUIPMENT',k:'SKIN',r:'RIDE',g:'BOMB',f:'KNIFE',a:'NAME PLATE',b:'LOOT BOX'};
+const GKS=['nade','cluster','nova','smoke'],EQI={nade:{n:'FRAG GRENADE',s:'2 · BIG BLAST'},cluster:{n:'CLUSTER GRENADE',s:'2 · SPLITS IN 5'},nova:{n:'NOVA GAS',s:'2 · TOXIC CLOUD'},smoke:{n:'SMOKE BOMB',s:'2 · HIDES YOU'},med:{n:'MED KITS',s:'2 · HEAL'},plate:{n:'ARMOR PLATES',s:'2 · ARMOR'}},LKN={c:'DOMAIN',p:'PRIMARY',s:'SECONDARY',e:'EQUIPMENT',k:'SKIN',r:'RIDE',g:'BOMB',f:'KNIFE',a:'NAME PLATE',b:'LOOT BOX'};
 var GS=[],LOM='pre',LOK=null,LOA=0,LOP=[];try{LOP=JSON.parse(localStorage.getItem('hr_lop')||'[]');LOA=+(localStorage.getItem('hr_loa')||0)||0}catch(e){}
 function gunSvg(g,w,h){const p=GI[g];if(!p)return'';let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(const a of p){x0=Math.min(x0,a[0]-10);x1=Math.max(x1,a[0]-10+a[2]);y0=Math.min(y0,a[1]);y1=Math.max(y1,a[1]+a[3])}
  return'<svg width="'+w+'" height="'+h+'" viewBox="'+(x0-1)+' '+(y0-1)+' '+(x1-x0+2)+' '+(y1-y0+2)+'" preserveAspectRatio="xMidYMid meet" role="img" aria-label="'+g+'">'+p.map(a=>'<rect x="'+(a[0]-10)+'" y="'+a[1]+'" width="'+a[2]+'" height="'+a[3]+'" fill="'+a[4]+'" stroke="#b9bfcc" stroke-width=".22"/>').join('')+'</svg>'}
@@ -1066,7 +1067,7 @@ function loDraw(){ldFix();const c=CLS[SC],g=LD.p,st=gStat(g),sk=SKINS[skCur()],g
  $('loGrid').innerHTML=lcard('c',svgI(SC,56),c.n,c.role,'#a82cff')+lcard('p',gunSvg(g,120,44),GUN[g].n,gs(g),GUN[g].lg?'#ffb020':g==='sniper'||g==='lmg'?'#a82cff':'#3d8bff')+lcard('s',gunSvg(LD.s,100,40),GUN[LD.s].n,gs(LD.s),LD.s==='pistol'?'#8d93a6':'#3d8bff')+lcard('e',eqSvg(LD.e,52),EQI[LD.e].n,EQI[LD.e].s,LD.e==='nova'||LD.e==='cluster'?'#a82cff':'#3d8bff')+lcard('k',skSvg(sk),sk.n,'TAP TO CHANGE','#a82cff')+Object.keys(EQO).map(k=>{const o=EQO[k].find(x=>x[0]===eqv(k));return lcard(k,'<span style="font-size:34px">'+o[3]+'</span>',o[1],'TAP TO CHANGE',o[2]?'#ffb020':'#3d8bff')}).join('')+go}
 function loTile(v,art,name,sub,sel,lk){return'<button class="lpt'+(sel?' sel':'')+(lk?' lk':'')+'" data-v="'+v+'"><span class="la">'+art+'</span><b>'+name+'</b><small>'+sub+'</small></button>'}
 function loPick(k){LOK=k;$('lo').classList.toggle('pk',k!==null);if(k===null){$('loPick').style.display='none';$('loMain').style.display='';return}
- const gs=g=>{const q=GUN[g];return Math.round(q.d*(q.pel||1)/q.rt)+' DPS'+(q.lg?' · LEGENDARY':'')};let h='',t={c:'SELECT CLASS',p:'SELECT PRIMARY WEAPON',s:'SELECT SECONDARY',e:'SELECT EQUIPMENT',k:'SELECT SKIN',r:'SELECT RIDE',g:'SELECT BOMB',f:'SELECT KNIFE',a:'SELECT NAME PLATE',b:'SELECT LOOT BOX'}[k];
+ const gs=g=>{const q=GUN[g];return Math.round(q.d*(q.pel||1)/q.rt)+' DPS'+(q.lg?' · LEGENDARY':'')};let h='',t={c:'SELECT DOMAIN',p:'SELECT PRIMARY WEAPON',s:'SELECT SECONDARY',e:'SELECT EQUIPMENT',k:'SELECT SKIN',r:'SELECT RIDE',g:'SELECT BOMB',f:'SELECT KNIFE',a:'SELECT NAME PLATE',b:'SELECT LOOT BOX'}[k];
  if(k==='c')h=Object.keys(CLS).map(id=>loTile(id,svgI(id,46),CLS[id].n,CLS[id].role,id===SC)).join('');
  else if(k==='p')h=LDG.p.map(g=>{const lk=GUN[g].prem&&!owns(GUN[g].prem);return loTile(g,gunSvg(g,96,34),GUN[g].n,lk?'LOCKED · BUNDLE':gs(g),g===LD.p,lk)}).join('');
  else if(EQO[k])h=EQO[k].map(o=>{const lk=o[2]&&!owns(o[2]),on=eqv(k)===o[0];return loTile(o[0],'<span style="font-size:30px">'+o[3]+'</span>',o[1],lk?'LOCKED \u00B7 BUNDLE':on?'EQUIPPED':'TAP TO EQUIP',on,lk)}).join('');else if(k==='s')h=LDG.s.map(g=>loTile(g,gunSvg(g,96,34),GUN[g].n,gs(g),g===LD.s)).join('');
@@ -2663,6 +2664,28 @@ button:active{filter:brightness(1.22)}
    else{if(typeof AC!=='undefined'&&AC&&AC.resume)AC.resume();lock()}
   }catch(e){}
  });
+})();
+</script>
+<script id="md-pick">
+(function(){
+ var b=document.getElementById('cmd');if(!b)return;
+ function ui(){try{b.style.display=(!NET.on&&!TD)?'flex':'none';b.querySelectorAll('button').forEach(function(x){x.classList.toggle('on',String(CF.md)===x.dataset.v)})}catch(e){}}
+ b.addEventListener('click',function(e){var t=e.target.closest('button');if(!t)return;CF.md=t.dataset.v;sv();ui()});
+ setInterval(ui,400);ui();
+})();
+</script>
+<script id="exit-match">
+(function(){
+ var $=function(i){return document.getElementById(i)};
+ function reset(){$('xmb').style.display='block';$('xmc').style.display='none'}
+ $('gear').addEventListener('click',function(){$('xm').style.display='block';reset()});
+ $('hbo').addEventListener('click',function(){$('xm').style.display='none'});
+ $('cl').addEventListener('click',reset);
+ $('xmb').onclick=function(){$('xmb').style.display='none';$('xmc').style.display='block'};
+ $('xmn').onclick=reset;
+ $('xmy').onclick=function(){
+  try{$('st').style.display='none';pz=0;MPO=0;$('mp').style.display='none';$('xm').style.display='none';reset();toMenu()}catch(e){location.reload()}
+ };
 })();
 </script>
 </body></html>
