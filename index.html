@@ -393,6 +393,21 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 <div id="ov"><h1 id="t">HUNTER ROYALE</h1>
 <p id="d">You drop in with only a knife. Sneak up behind guards and stab them, loot guns, grenades, armor, heals and backpacks, and be the last one standing before the zone closes in. Hold the left side to move. Knife and guns fire automatically.</p>
 <canvas id="kc" width="320" height="180" style="display:none;position:static;width:320px;height:180px;max-width:100%;border:2px solid #000;margin:6px 0"></canvas><button id="go">DROP IN</button><button id="ex" style="display:none;margin-top:8px;font:inherit;padding:8px 16px;background:#cfe3f7;color:#123;border:2px solid #000">EXIT (40S)</button></div>
+<script id="acct-split">
+/* each account keeps its own name, coins, level, skins and loadouts on this device */
+(function(){
+ var S=Storage.prototype,g=S.getItem,st=S.setItem,rm=S.removeItem,U=null,L=localStorage,
+ PK={hr_name:1,hr_wins:1,hr_coins:1,hr_skin:1,hr_skins:1,hr_ld:1,hr_cls:1,hr_eq:1,hr_pb:1,hr_mzt:1,hr_mzs:1,hr_dc:1};
+ function uid(){if(U===null){try{var a=JSON.parse(g.call(L,'hr_auth')||'null');U=(a&&a.rt&&a.uid)||''}catch(e){U=''}}return U}
+ function key(t,x){return t===L&&PK[x]&&uid()?x+'@'+U:x}
+ function authChange(f){var b=uid();var r=f();U=null;if(uid()!==b)setTimeout(function(){location.reload()},350);return r}
+ S.getItem=function(x){return g.call(this,key(this,x))};
+ S.setItem=function(x,v){var t=this;return x==='hr_auth'&&t===L?authChange(function(){return st.call(t,x,v)}):st.call(t,key(t,x),v)};
+ S.removeItem=function(x){var t=this;return x==='hr_auth'&&t===L?authChange(function(){return rm.call(t,x)}):rm.call(t,key(t,x))};
+ /* the progress that was saved before accounts were split goes to the first account that owns purchases */
+ window.__claim=function(id){try{if(g.call(L,'hr_legacy')||!id)return false;var n=0;for(var x in PK){var v=g.call(L,x),k=x+'@'+id;if(v!=null&&g.call(L,k)==null){st.call(L,k,v);n++}}st.call(L,'hr_legacy',id);return n>0}catch(e){return false}};
+})();
+</script>
 <script>
 /* compatibility + reliability helpers (older phones, flaky networks) */
 if(window.CanvasRenderingContext2D&&!CanvasRenderingContext2D.prototype.roundRect)CanvasRenderingContext2D.prototype.roundRect=function(x,y,w,h,r){r=Math.min(Array.isArray(r)?r[0]:(r||0),w/2,h/2);this.moveTo(x+r,y);this.arcTo(x+w,y,x+w,y+h,r);this.arcTo(x+w,y+h,x,y+h,r);this.arcTo(x,y+h,x,y,r);this.arcTo(x,y,x+w,y,r);this.closePath()};
@@ -611,7 +626,7 @@ function accSet(j){ACC.tok=j.access_token||'';ACC.rt=j.refresh_token||ACC.rt;ACC
 async function accRefresh(){if(!ACC.rt)return false;const r=await sbF('/auth/v1/token?grant_type=refresh_token','POST',{refresh_token:ACC.rt});if(r.ok&&r.j&&r.j.access_token){accSet(r.j);return true}if(r.status===400||r.status===401||r.status===403)accOut();return false}
 async function accFresh(){if(!ACC.rt)return false;if(!ACC.tok||ACC.exp-90<Date.now()/1000)return accRefresh();return true}
 function accOut(){ACC.tok=ACC.rt=ACC.uid=ACC.email='';ACC.exp=0;ACC.items=new Set();try{localStorage.removeItem('hr_auth');localStorage.removeItem('hr_own')}catch(e){}accRefreshUI()}
-async function accSync(){if(!ACC.rt)return;if(!await accFresh())return;let r=await sbF('/rest/v1/purchases?select=item_id','GET',null,ACC.tok);if(r.status===401&&await accRefresh())r=await sbF('/rest/v1/purchases?select=item_id','GET',null,ACC.tok);if(r.ok&&Array.isArray(r.j)){ACC.items=new Set(r.j.map(x=>String(x.item_id)));accSave()}accRefreshUI()}
+async function accSync(){if(!ACC.rt)return;if(!await accFresh())return;let r=await sbF('/rest/v1/purchases?select=item_id','GET',null,ACC.tok);if(r.status===401&&await accRefresh())r=await sbF('/rest/v1/purchases?select=item_id','GET',null,ACC.tok);if(r.ok&&Array.isArray(r.j)){ACC.items=new Set(r.j.map(x=>String(x.item_id)));accSave();if(ACC.items.size&&window.__claim&&window.__claim(ACC.uid)){location.reload();return}}accRefreshUI()}
 async function accAuth(mode,email,pw){ACC.busy=1;ACC.msg='';accRender();const r=await sbF(mode==='up'?'/auth/v1/signup':'/auth/v1/token?grant_type=password','POST',{email,password:pw});ACC.busy=0;
  if(!r.ok){ACC.msg=r.net?'CAN\u2019T REACH THE SERVER. CHECK YOUR INTERNET.':String((r.j&&(r.j.msg||r.j.error_description||r.j.message))||'SOMETHING WENT WRONG').toUpperCase().slice(0,120);accRender();return}
  if(r.j&&r.j.access_token){accSet(r.j);ACC.msg='';await accSync();accRender();return}
