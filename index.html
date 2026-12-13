@@ -2641,4 +2641,28 @@ if('serviceWorker' in navigator&&location.protocol!=='file:')addEventListener('l
 // Auto-landscape: on the first tap, go fullscreen and lock to landscape (works on Android; iOS Safari does not allow it).
 addEventListener('pointerup',function f(){try{const d=document.documentElement,o=screen.orientation;const lock=()=>{if(o&&o.lock)o.lock('landscape').catch(()=>{})};if(!document.fullscreenElement&&d.requestFullscreen)d.requestFullscreen().then(lock).catch(lock);else lock()}catch(e){}removeEventListener('pointerup',f)},{once:true});
 </script>
+<style id="polish">
+html,body{overscroll-behavior:none;-webkit-font-smoothing:antialiased;-webkit-touch-callout:none}
+button,.op button{transition:filter .12s,opacity .15s}
+button:active{filter:brightness(1.22)}
+@media (prefers-reduced-motion:no-preference){#ov,#home,#mp{animation:pfade .25s ease-out}}
+@keyframes pfade{from{opacity:0}to{opacity:1}}
+</style>
+<script id="polish-js">
+(function(){
+ /* block the long-press menu on buttons */
+ document.addEventListener('contextmenu',function(e){e.preventDefault()});
+ /* keep the screen awake while playing */
+ var wl=null;
+ async function lock(){try{if(navigator.wakeLock&&!wl&&!document.hidden){wl=await navigator.wakeLock.request('screen');wl.addEventListener('release',function(){wl=null})}}catch(e){}}
+ addEventListener('pointerup',lock,{passive:true});
+ /* when the app is switched away: silence audio, then restore it on return */
+ document.addEventListener('visibilitychange',function(){
+  try{
+   if(document.hidden){if(typeof AC!=='undefined'&&AC&&AC.suspend)AC.suspend()}
+   else{if(typeof AC!=='undefined'&&AC&&AC.resume)AC.resume();lock()}
+  }catch(e){}
+ });
+})();
+</script>
 </body></html>
