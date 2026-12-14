@@ -2790,4 +2790,37 @@ button:active{filter:brightness(1.22)}
   }}catch(e){}},250);
 })();
 </script>
+<script id="cloud-save">
+/* saves each logged-in account's name, coins, level, skins and loadouts online (Supabase table "profiles") so they follow the player to any phone */
+(function(){
+ var K=['hr_name','hr_wins','hr_coins','hr_skin','hr_skins','hr_ld','hr_cls','hr_eq','hr_pb','hr_mzt','hr_mzs','hr_dc'],busy=0,L=localStorage,last=0;
+ function gather(){var o={};K.forEach(function(k){var v=L.getItem(k);if(v!=null)o[k]=v});return o}
+ function meta(){try{return JSON.parse(L.getItem('hr_sync@'+ACC.uid)||'{}')}catch(e){return{}}}
+ function setMeta(v,s){L.setItem('hr_sync@'+ACC.uid,JSON.stringify({v:v,s:s}))}
+ async function api(m,path,body,pref){
+  async function go(){return fetch(SB.url+path,{method:m,headers:Object.assign({apikey:SB.key,'Content-Type':'application/json',Authorization:'Bearer '+ACC.tok},pref?{Prefer:pref}:{}),body:body?JSON.stringify(body):undefined})}
+  var r=await go();if(r.status===401&&await accRefresh())r=await go();return r}
+ async function run(){
+  if(busy||!ACC.rt||!ACC.uid)return;busy=1;
+  try{
+   if(!await accFresh())return;
+   var cur=gather(),snap=JSON.stringify(cur),mt=meta(),dirty=snap!==mt.s;
+   if(!dirty&&mt.v&&Date.now()-last<120000)return;
+   last=Date.now();
+   var r=await api('GET','/rest/v1/profiles?select=data,v&uid=eq.'+ACC.uid);
+   if(!r.ok)return;
+   var rows=await r.json(),c=rows&&rows[0];
+   if(!c){if(Object.keys(cur).length){var p=await api('POST','/rest/v1/profiles',{uid:ACC.uid,data:cur,v:1},'return=minimal');if(p.ok)setMeta(1,snap)}return}
+   if(c.v>(mt.v||0)){
+    if(st==='play'||st==='drop'){last=0;return}
+    var d=c.data||{};K.forEach(function(k){if(d[k]!=null)L.setItem(k,d[k]);else L.removeItem(k)});
+    var ns=JSON.stringify(gather());setMeta(c.v,ns);if(ns!==snap)location.reload();return}
+   if(dirty){var u=await api('PATCH','/rest/v1/profiles?uid=eq.'+ACC.uid+'&v=eq.'+c.v,{data:cur,v:c.v+1,updated_at:new Date().toISOString()},'return=representation');
+    if(u.ok){var j=await u.json();if(j&&j.length)setMeta(c.v+1,snap)}}
+  }catch(e){}finally{busy=0}}
+ window.__cloudRun=run;
+ setTimeout(run,4000);setInterval(run,20000);
+ document.addEventListener('visibilitychange',function(){if(document.hidden)run()});
+})();
+</script>
 </body></html>
