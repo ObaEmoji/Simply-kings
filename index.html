@@ -2739,7 +2739,7 @@ button:active{filter:brightness(1.22)}
   trn:function(t,v){N(t,'bandpass',400,2,.8,.6*v,.3,2400)},
   ui:function(t,v){T(t,'sine',900,600,.05,.22*v);N(t,'bandpass',3500,1.5,.025,.25*v)}
  };
- window.snd=function(t,v){if(v===undefined)v=1;var f=G[t];if(!f||!AC||v<=0||!CF.sn)return old(t,v);init();if(!MG||act>26)return;act++;setTimeout(function(){act--},180);try{if(samp(t,v))return;f(AC.currentTime+.005,Math.min(v,1.5))}catch(e){return old(t,v)}};
+ window.snd=function(t,v){if(v===undefined)v=1;var f=G[t],m=MAP[t];if((!f&&!m)||!AC||v<=0||!CF.sn)return old(t,v);init();if(!MG||act>26)return;act++;setTimeout(function(){act--},180);try{if(samp(t,v))return;if(f)f(AC.currentTime+.005,Math.min(v,1.5));else return old(t,v)}catch(e){return old(t,v)}};
  document.addEventListener('pointerdown',function(e){try{if(!AC){AC=new(window.AudioContext||window.webkitAudioContext)()}if(AC.state==='suspended')AC.resume();var b=e.target.closest&&e.target.closest('button');if(b&&(st==='menu'||b.closest('#st,#cs')))snd('ui')}catch(x){}},true);
 })();
 </script>
