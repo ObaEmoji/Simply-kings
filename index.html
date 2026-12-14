@@ -245,6 +245,7 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 /* ---- SK splash ---- */
 #spl{position:fixed;inset:0;z-index:9999;background:radial-gradient(90% 70% at 50% 45%,#2c3248 0%,#1b1f30 55%,#101320 100%);display:flex;align-items:center;justify-content:center;transition:opacity 1s ease;touch-action:none}
 #spl.out{opacity:0;pointer-events:none}
+#splk{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom,0px) + 30px);text-align:center;font:14px Impact,sans-serif;letter-spacing:3px;color:#ffffff88;opacity:0;animation:splfade .6s ease 1s forwards}
 #spl .splw{position:relative;display:inline-block;padding:0 0 0 0}
 #spl .splm{overflow:hidden;padding:10px 14px 4px}
 #spl .spll{display:block;font-family:Impact,"Arial Black",sans-serif;font-size:min(34vw,34vh,190px);line-height:.95;letter-spacing:-.02em;transform:translateY(105%) skewX(-8deg);opacity:0;filter:brightness(.15) blur(6px);background:linear-gradient(180deg,#ffd84a 0%,#ffb21e 55%,#e48a0c 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;animation:splrise 3.4s cubic-bezier(.16,.8,.24,1) .5s forwards}
@@ -311,7 +312,7 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 <div id="hud"><div class="r"><span id="al"></span><span id="zn"></span><span id="bg"></span></div>
 <div class="bar"><i id="hp"></i></div><div class="bar b2"><i id="ar"></i></div><div id="wp"></div></div>
 <canvas id="mm" width="208" height="208"></canvas><div id="kf"></div><div id="lb"></div><button id="sb"></button><div id="wb"></div><button id="mic">MIC</button><button id="sbt">SCORE</button><div id="sbd"></div><button id="gear"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M5 5l2 2M17 17l2 2M5 19l2-2M17 7l2-2"/></svg></button>
-<div id="st"><div class="pn"><h2>SETTINGS</h2><div class="sr">CONTROLS</div><button id="lec" style="font:inherit;padding:10px 14px;background:#ffe14a;border:2px solid #000;color:#000;width:100%">ARRANGE CONTROLS</button><div class="sr">AI DIFFICULTY</div><div class="op" data-k="df"><button data-v="easy">EASY</button><button data-v="normal">NORMAL</button><button data-v="hard">HARD</button><button data-v="hell">HELL</button></div><div class="sr">VOICE CHAT</div><div class="op" data-k="vc"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">OPERATOR VOICE</div><div class="op" data-k="ov"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">SOUND</div><div class="op" data-k="sn"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">MUSIC</div><div class="op" data-k="mu"><button data-v="1">ON</button><button data-v="0">OFF</button></div><p>Difficulty applies from your next match.</p><button id="cl">CLOSE</button><div id="xm" style="display:none;margin-top:14px"><button id="xmb" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">EXIT MATCH</button><div id="xmc" style="display:none;text-align:center"><p style="margin:6px 0">ARE YOU SURE?</p><div style="display:flex;gap:8px"><button id="xmy" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">YES</button><button id="xmn" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#2b2d33">NO</button></div></div></div></div></div><div id="mp" style="position:fixed;inset:0;z-index:7;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div id="mph" style="font-size:16px;text-shadow:0 2px 0 #000"></div><canvas id="mpc" style="position:static;border:3px solid #000"></canvas><div><button id="mpr" style="font:inherit;padding:10px 16px;background:#ffe14a;border:2px solid #000">RANDOM DROP</button> <button id="mpx" style="font:inherit;padding:10px 20px;background:#e3153b;color:#fff;border:2px solid #000">CLOSE</button></div></div><div id="le"><span id="lts">DRAG A CONTROL TO MOVE IT</span><button id="lsm">SMALLER</button><button id="lbg">BIGGER</button><button id="lrs" class="r">RESET</button><button id="ldn" class="d">DONE</button></div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap"><style>
+<div id="st"><div class="pn"><h2>SETTINGS</h2><div class="sr">CONTROLS</div><button id="lec" style="font:inherit;padding:10px 14px;background:#ffe14a;border:2px solid #000;color:#000;width:100%">ARRANGE CONTROLS</button><button id="htp" style="font:inherit;padding:10px 14px;background:#cfe3f7;border:2px solid #000;color:#123;width:100%;margin-top:8px">HOW TO PLAY</button><div class="sr">AI DIFFICULTY</div><div class="op" data-k="df"><button data-v="easy">EASY</button><button data-v="normal">NORMAL</button><button data-v="hard">HARD</button><button data-v="hell">HELL</button></div><div class="sr">VOICE CHAT</div><div class="op" data-k="vc"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">OPERATOR VOICE</div><div class="op" data-k="ov"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">SOUND</div><div class="op" data-k="sn"><button data-v="1">ON</button><button data-v="0">OFF</button></div><div class="sr">MUSIC</div><div class="op" data-k="mu"><button data-v="1">ON</button><button data-v="0">OFF</button></div><p>Difficulty applies from your next match.</p><button id="cl">CLOSE</button><div id="xm" style="display:none;margin-top:14px"><button id="xmb" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">EXIT MATCH</button><div id="xmc" style="display:none;text-align:center"><p style="margin:6px 0">ARE YOU SURE?</p><div style="display:flex;gap:8px"><button id="xmy" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#e3153b">YES</button><button id="xmn" style="font:inherit;padding:10px 14px;border:2px solid #000;color:#fff;width:100%;background:#2b2d33">NO</button></div></div></div></div></div><div id="mp" style="position:fixed;inset:0;z-index:7;background:#000c;display:none;flex-direction:column;align-items:center;justify-content:center;gap:8px"><div id="mph" style="font-size:16px;text-shadow:0 2px 0 #000"></div><canvas id="mpc" style="position:static;border:3px solid #000"></canvas><div><button id="mpr" style="font:inherit;padding:10px 16px;background:#ffe14a;border:2px solid #000">RANDOM DROP</button> <button id="mpx" style="font:inherit;padding:10px 20px;background:#e3153b;color:#fff;border:2px solid #000">CLOSE</button></div></div><div id="le"><span id="lts">DRAG A CONTROL TO MOVE IT</span><button id="lsm">SMALLER</button><button id="lbg">BIGGER</button><button id="lrs" class="r">RESET</button><button id="ldn" class="d">DONE</button></div><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&display=swap"><style>
 #home{background:#e4e2e1;color:#17090b;font-style:normal;font-family:Anton,Impact,sans-serif}
 #hstg{position:absolute;inset:0;width:auto;height:auto;overflow:auto;box-sizing:border-box;padding:calc(env(safe-area-inset-top,0px) + 12px) 16px 16px;display:grid;gap:10px;align-content:start;grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "title" "art" "menu" "skins";max-width:1280px;margin:0 auto}
 #hstg button{position:static;font:inherit;cursor:pointer;color:inherit}
@@ -397,7 +398,7 @@ body.edit .sel{outline:3px solid #ffe14a!important}
 /* each account keeps its own name, coins, level, skins and loadouts on this device */
 (function(){
  var S=Storage.prototype,g=S.getItem,st=S.setItem,rm=S.removeItem,U=null,L=localStorage,
- PK={hr_name:1,hr_wins:1,hr_coins:1,hr_skin:1,hr_skins:1,hr_ld:1,hr_cls:1,hr_eq:1,hr_pb:1,hr_mzt:1,hr_mzs:1,hr_dc:1};
+ PK={hr_name:1,hr_wins:1,hr_coins:1,hr_skin:1,hr_skins:1,hr_ld:1,hr_cls:1,hr_eq:1,hr_pb:1,hr_mzt:1,hr_mzs:1,hr_dc:1,hr_dl:1,hr_dm:1,hr_tut:1};
  function uid(){if(U===null){try{var a=JSON.parse(g.call(L,'hr_auth')||'null');U=(a&&a.rt&&a.uid)||''}catch(e){U=''}}return U}
  function key(t,x){return t===L&&PK[x]&&uid()?x+'@'+U:x}
  function authChange(f){var b=uid();var r=f();U=null;if(uid()!==b)setTimeout(function(){location.reload()},350);return r}
@@ -2405,7 +2406,7 @@ function skRender(){const ow=skOwned(),cu=skCur();$('skc').textContent=coins().t
 function skTap(i){if(i>0&&SKINS[i]&&SKINS[i].prem&&!owns(SKINS[i].prem)){bunOpen();return}const ow=skOwned();if(i===0||ow.includes(i)){hs('hr_skin',i);SKPD=-1;skRender();skMsg(SKINS[i].n+' EQUIPPED');return}if(coins()<SKP){SKPD=-1;skRender();skMsg('NEED '+(SKP-coins())+' MORE COINS');return}if(SKPD!==i){SKPD=i;skRender();skMsg('TAP AGAIN TO BUY FOR '+SKP);return}addCoins(-SKP);ow.push(i);hs('hr_skins',JSON.stringify(ow));hs('hr_skin',i);SKPD=-1;skRender();skMsg(SKINS[i].n+' UNLOCKED!')}
 function skOpen(){SKPD=-1;skRender();$('sk').style.display='block'}
 $('hsk').onclick=skOpen;$('skb').onclick=()=>{$('sk').style.display='none';homeUI()};$('skg').addEventListener('click',e=>{const b=e.target.closest('.sc');if(b)skTap(+b.dataset.i)});
-function coinAward(win,rk){if(MZ())return mzCoins(win);const n=P.kills*10+(P.st?P.st.hs*5:0)+(win?100:rk<=3?50:rk<=10?25:10);addCoins(n);return n}
+function coinAward(win,rk){if(MZ())return mzCoins(win);let n=P.kills*10+(P.st?P.st.hs*5:0)+(win?100:rk<=3?50:rk<=10?25:10);try{n+=drMissions(win,rk)}catch(e){}addCoins(n);return n}
 function hFit(){}
 addEventListener('resize',hFit);hFit();
 function homeUI(){try{$('hsvg').classList.toggle('santa',mySk()===12)}catch(e){}const w=wins(),n=hg('hr_name','Username'),e=$('hnm');e.textContent=n;let s=56;e.style.fontSize=s+'px';while(e.scrollWidth>e.clientWidth&&s>18){s-=2;e.style.fontSize=s+'px'}$('hlv').innerHTML='<b>LVL</b>'+(1+Math.floor(w/7));const c=$('hcn');c.textContent=coins().toLocaleString();let z=46;c.style.fontSize=z+'px';while(c.scrollWidth>c.clientWidth&&z>18){z-=2;c.style.fontSize=z+'px'}}
@@ -2629,7 +2630,61 @@ $('cl').onclick=()=>{$('st').style.display='none';pz=0};
 $('st').addEventListener('click',e=>{const b=e.target.closest('.op button');if(!b)return;const k=b.parentNode.dataset.k,v=b.dataset.v;CF[k]=k==='df'||k==='md'?v:+v;sv();stUI();vcApply()});
 ld();
 $('mpc').addEventListener('pointerdown',e=>{e.preventDefault();const r=e.target.getBoundingClientRect(),x=(e.clientX-r.left)/r.width*MW,y=(e.clientY-r.top)/r.height*MH;if(st==='pick')land({x,y});else{PING={x,y,t:T};feed('PING PLACED');closeMap()}});$('mpr').onclick=()=>land(vp(12));$('mpx').onclick=closeMap;$('ex').onclick=toMenu;$('mm').addEventListener('pointerdown',()=>{if(st==='play'){if(MZ())MZB=!MZB;else openMap(0)}});
-init();requestAnimationFrame(loop);showHome();
+
+/* ===== Daily reward + daily missions + how to play ===== */
+const DR_R=[100,150,200,250,300,400,600];
+const DM_POOL=[
+ {id:'k3',t:'GET 3 KILLS IN ONE MATCH',r:150,f:q=>q.k>=3},
+ {id:'k5',t:'GET 5 KILLS IN ONE MATCH',r:250,f:q=>q.k>=5},
+ {id:'hs2',t:'LAND 2 HEADSHOTS IN ONE MATCH',r:150,f:q=>q.hs>=2},
+ {id:'dm300',t:'DEAL 300 DAMAGE IN ONE MATCH',r:150,f:q=>q.dm>=300},
+ {id:'top10',t:'FINISH IN THE TOP 10',r:100,f:q=>q.rk<=10},
+ {id:'top3',t:'FINISH IN THE TOP 3',r:200,f:q=>q.rk<=3},
+ {id:'win',t:'WIN A MATCH',r:400,f:q=>q.win},
+ {id:'sv3',t:'SURVIVE 3 MINUTES',r:100,f:q=>q.t>=180}
+];
+function drKey(o){const d=new Date();if(o)d.setDate(d.getDate()-o);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+function dmList(){const k=drKey(),a=DM_POOL.slice();let h=2166136261;for(let i=0;i<k.length;i++){h^=k.charCodeAt(i);h=Math.imul(h,16777619)}let t=h>>>0;const r=()=>{t=(t+0x6D2B79F5)|0;let x=Math.imul(t^t>>>15,1|t);x=(x+Math.imul(x^x>>>7,61|x))^x;return((x^x>>>14)>>>0)/4294967296};for(let i=a.length-1;i>0;i--){const j=Math.floor(r()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a.slice(0,3)}
+function dlGet(){try{const o=JSON.parse(hg('hr_dl','{}'))||{};return{d:String(o.d||''),s:o.s|0}}catch(e){return{d:'',s:0}}}
+function dmGet(){let o={};try{o=JSON.parse(hg('hr_dm','{}'))||{}}catch(e){}const k=drKey();if(o.d!==k||!Array.isArray(o.done))o={d:k,done:[]};return o}
+function drNext(){const o=dlGet();if(o.d===drKey())return null;return o.d===drKey(1)?(o.s%7)+1:1}
+function drMissions(win,rk){const q=P.st||{},m={k:P.kills|0,hs:q.hs|0,dm:q.dmg|0,rk:win?1:(rk||99),win:!!win,t:T|0},ds=dmGet();let b=0,n=0;for(const x of dmList()){if(!ds.done.includes(x.id)&&x.f(m)){ds.done.push(x.id);b+=x.r;n++}}if(n){hs('hr_dm',JSON.stringify(ds));setTimeout(()=>{try{toast('MISSION COMPLETE +'+b+' COINS')}catch(e){}drDot()},1200)}return b}
+let DRCOINS=0;
+function drRender(){const nx=drNext(),o=dlGet(),cur=nx==null?o.s:nx;let g='';for(let i=1;i<=7;i++){const ok=nx==null?i<=cur:i<cur,now=nx!=null&&i===cur;g+='<div class="drt'+(ok?' ok':now?' now':'')+(i===7?' big':'')+'"><span>DAY '+i+'</span><b>'+(ok?'\u2713':DR_R[i-1])+'</b><i>'+(i===7?'\u2605 ':'')+'COINS</i></div>'}
+$('drg').innerHTML=g;$('drs').textContent=DRCOINS?'+'+DRCOINS+' COINS ADDED!':nx?'DAY '+nx+' OF 7 \u00B7 CLAIM YOUR COINS':'COME BACK TOMORROW FOR DAY '+(o.s%7+1);
+const ds=dmGet();$('drm').innerHTML=dmList().map(x=>{const d=ds.done.includes(x.id);return '<div class="drq'+(d?' dn':'')+'"><span>'+(d?'\u2713 ':'\u25CB ')+x.t+'</span><b>+'+x.r+'</b></div>'}).join('');
+$('drb').style.display=nx?'block':'none'}
+function drOpen(){DRCOINS=0;drRender();$('dr').style.display='flex'}
+function drClose(){$('dr').style.display='none';DRCOINS=0;drDot()}
+function drClaim(){const nx=drNext();if(nx==null)return;const r=DR_R[nx-1];addCoins(r);hs('hr_dl',JSON.stringify({d:drKey(),s:nx}));DRCOINS=r;try{snd('pick')}catch(e){}try{homeUI()}catch(e){}drRender();drDot()}
+function drDot(){const h=$('hdl');if(h)h.innerHTML=drNext()!=null?'DAILY <span style="color:#e3153b">\u25CF</span>':'DAILY'}
+const TUT=[['THE GOAL','Drop in and be the last one standing. The zone shrinks over time, so stay inside the circle.'],['MOVE','Touch and drag anywhere on the left side of the screen to move. A stick appears under your thumb.'],['LOOT','Find ammo, weapons and items on the ground and in crates. Tap a crate when you are close to open it. Your bag has limited space.'],['FIGHT','Use the buttons on the right to heal, jump, slide, throw grenades and drive. Tap the weapon slots at the bottom to switch guns.'],['EARN','You earn coins after every match. Spend them on skins, finish daily missions and come back every day for free rewards.']];
+let TUI=0,TUF=0;
+function tuRender(){const t=TUT[TUI];$('tut').innerHTML='<div class="tup"><div class="tun">'+(TUI+1)+' / '+TUT.length+'</div><h2>'+t[0]+'</h2><p>'+t[1]+'</p><div class="tud">'+TUT.map((x,i)=>'<i'+(i===TUI?' class="on"':'')+'></i>').join('')+'</div><button id="tun">'+(TUI===TUT.length-1?'GOT IT':'NEXT')+'</button>'+(TUI<TUT.length-1?'<button id="tus">SKIP</button>':'')+'</div>'}
+function tuOpen(f){TUI=0;TUF=f?1:0;tuRender();$('tut').style.zIndex=f?9000:10000;$('tut').style.display='flex'}
+function tuClose(){$('tut').style.display='none';hs('hr_tut','1');if(TUF){TUF=0;drAuto()}}
+function drAuto(){if($('spl')){setTimeout(drAuto,500);return}if(drNext()!=null&&$('home').style.display!=='none')drOpen()}
+function drBoot(){
+ const css=document.createElement('style');css.textContent='#dr,#tut{position:fixed;inset:0;z-index:9000;background:#000c;display:none;align-items:center;justify-content:center;padding:14px;box-sizing:border-box;font-family:Anton,Impact,sans-serif;color:#fff}'
+ +'.drp,.tup{width:100%;max-width:380px;max-height:92vh;overflow:auto;background:#12081f;border:3px solid #000;box-shadow:0 0 0 3px #ffe14a;padding:16px;box-sizing:border-box;text-align:center}'
+ +'.drp h2,.tup h2{margin:0 0 4px;font-weight:400;font-size:34px;letter-spacing:1px;color:#ffe14a}.drp h3{margin:14px 0 6px;font-weight:400;font-size:20px;color:#4cf06a}'
+ +'#drs{font:15px system-ui,sans-serif;font-weight:700;color:#ddd;margin-bottom:10px;letter-spacing:.5px}'
+ +'#drg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}.drt{background:#1d1330;border:2px solid #000;padding:8px 2px;display:flex;flex-direction:column;gap:2px;opacity:.7}.drt span{font-size:13px;color:#bbb}.drt b{font-weight:400;font-size:26px}.drt i{font-style:normal;font-size:11px;color:#ffe14a}'
+ +'.drt.now{opacity:1;background:#3d1f77;box-shadow:0 0 0 2px #ffe14a}.drt.ok{opacity:1;background:#14391f}.drt.ok b{color:#4cf06a}.drt.big{grid-column:span 2}'
+ +'.drq{display:flex;justify-content:space-between;gap:8px;background:#1d1330;border:2px solid #000;padding:8px 10px;margin-bottom:5px;font:700 12px system-ui,sans-serif;text-align:left;color:#ddd}.drq b{color:#ffe14a;white-space:nowrap}.drq.dn{color:#4cf06a;text-decoration:line-through;opacity:.8}'
+ +'#drb,#drx,#tun,#tus{display:block;width:100%;margin-top:10px;padding:13px;border:2px solid #000;font:22px Anton,Impact,sans-serif;letter-spacing:1px;cursor:pointer}#drb,#tun{background:#ffe14a;color:#000}#drx,#tus{background:#2b2d33;color:#fff;font-size:16px;padding:10px}'
+ +'.tup p{font:700 17px/1.45 system-ui,sans-serif;color:#eee;margin:8px 0 14px}.tun{font:14px system-ui,sans-serif;color:#aaa;letter-spacing:2px}.tud{display:flex;gap:7px;justify-content:center}.tud i{width:9px;height:9px;border-radius:50%;background:#444}.tud i.on{background:#ffe14a}'
+ +'#hdl{position:relative}';
+ document.head.appendChild(css);
+ const d=document.createElement('div');d.id='dr';d.innerHTML='<div class="drp"><h2>DAILY REWARD</h2><div id="drs"></div><div id="drg"></div><h3>TODAY\u2019S MISSIONS</h3><div id="drm"></div><button id="drb">CLAIM</button><button id="drx">CLOSE</button></div>';document.body.appendChild(d);
+ const t=document.createElement('div');t.id='tut';document.body.appendChild(t);
+ $('drb').onclick=drClaim;$('drx').onclick=drClose;
+ $('tut').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.id==='tus')tuClose();else if(b.id==='tun'){if(TUI>=TUT.length-1)tuClose();else{TUI++;tuRender()}}});
+ const hp=$('htp');if(hp)hp.addEventListener('click',()=>tuOpen(0));
+ let tries=0;const iv=setInterval(()=>{const p=$('hpill');if(p&&!$('hdl')){p.insertAdjacentHTML('beforeend','<button id="hdl">DAILY</button>');$('hdl').onclick=drOpen;drDot()}if($('hdl')||++tries>40)clearInterval(iv)},250);
+ if(hg('hr_tut','')!=='1')setTimeout(()=>tuOpen(1),300);else drAuto();
+}
+init();requestAnimationFrame(loop);showHome();drBoot();
 
 
 
@@ -2638,17 +2693,18 @@ accInit();
 <script>
 // SK splash: ~20s total. Change SPLASH_MS to make it shorter/longer.
 (function(){
-  const SPLASH_MS=20000, START=3400, END=SPLASH_MS-1800;
+  const SPLASH_MS=8000, START=3400, END=SPLASH_MS-1800;
   const el=document.getElementById('spl'), bar=document.getElementById('splb'); if(!el||!bar) return;
   // loading-style progress: uneven bursts and pauses, ends a little past the K
   const keys=[[0,0],[.12,.10],[.22,.12],[.34,.38],[.46,.41],[.58,.70],[.70,.74],[.82,.93],[.92,.96],[1,1]];
   const prog=t=>{for(let i=1;i<keys.length;i++){const a=keys[i-1],b=keys[i];if(t<=b[0]){const k=(t-a[0])/(b[0]-a[0]);return a[1]+(b[1]-a[1])*(k*k*(3-2*k))}}return 1};
   const t0=performance.now();
-  (function tick(now){
+  let gone=0;const skip=()=>{if(gone)return;gone=1;el.classList.add('out');setTimeout(()=>el.remove(),1100)};el.addEventListener('pointerdown',()=>{if(performance.now()-t0>900)skip()});const hint=document.createElement('div');hint.id='splk';hint.textContent='TAP TO SKIP';el.appendChild(hint);
+  (function tick(now){if(gone)return;
     const e=now-t0, t=Math.min(1,Math.max(0,(e-START)/(END-START)));
     bar.style.width=(prog(t)*100)+'%';
     if(e<SPLASH_MS-1000) return requestAnimationFrame(tick);
-    el.classList.add('out'); setTimeout(()=>el.remove(),1100);
+    skip();
   })(t0);
 })();
 </script>
@@ -2793,7 +2849,7 @@ button:active{filter:brightness(1.22)}
 <script id="cloud-save">
 /* saves each logged-in account's name, coins, level, skins and loadouts online (Supabase table "player_saves") so they follow the player to any phone */
 (function(){
- var K=['hr_name','hr_wins','hr_coins','hr_skin','hr_skins','hr_ld','hr_cls','hr_eq','hr_pb','hr_mzt','hr_mzs','hr_dc'],busy=0,L=localStorage,last=0;
+ var K=['hr_name','hr_wins','hr_coins','hr_skin','hr_skins','hr_ld','hr_cls','hr_eq','hr_pb','hr_mzt','hr_mzs','hr_dc','hr_dl','hr_dm','hr_tut'],busy=0,L=localStorage,last=0;
  function gather(){var o={};K.forEach(function(k){var v=L.getItem(k);if(v!=null)o[k]=v});return o}
  function meta(){try{return JSON.parse(L.getItem('hr_sync@'+ACC.uid)||'{}')}catch(e){return{}}}
  function setMeta(v,s){L.setItem('hr_sync@'+ACC.uid,JSON.stringify({v:v,s:s}))}
