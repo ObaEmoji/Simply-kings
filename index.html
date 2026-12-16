@@ -3049,14 +3049,50 @@ button:active{filter:brightness(1.22)}
 <script id="cloud-save">
 /* saves each logged-in account's name, coins, level, skins and loadouts online (Supabase table "player_saves") so they follow the player to any phone */
 (function(){
- var K=['hr_name','hr_wins','hr_coins','hr_skin','hr_skins','hr_ld','hr_cls','hr_eq','hr_pb','hr_mzt','hr_mzs','hr_dc','hr_dl','hr_dm','hr_tut','hr_ss','hr_pi'],busy=0,L=localStorage,last=0;
+ var K=['hr_name','hr_wins','hr_coins','hr_skin','hr_skins','hr_ld','hr_cls','hr_eq','hr_pb','hr_mzt','hr_mzs','hr_dc','hr_dl','hr_dm','hr_tut','hr_ss','hr_pi'],busy=0,L=localStorage,last=0,RELOAD=0;
  function gather(){var o={};K.forEach(function(k){var v=L.getItem(k);if(v!=null)o[k]=v});return o}
  function meta(){try{return JSON.parse(L.getItem('hr_sync@'+ACC.uid)||'{}')}catch(e){return{}}}
  function setMeta(v,s){L.setItem('hr_sync@'+ACC.uid,JSON.stringify({v:v,s:s}))}
  async function api(m,path,body,pref){
   async function go(){return fetch(SB.url+path,{method:m,headers:Object.assign({apikey:SB.key,'Content-Type':'application/json',Authorization:'Bearer '+ACC.tok},pref?{Prefer:pref}:{}),body:body?JSON.stringify(body):undefined})}
   var r=await go();if(r.status===401&&await accRefresh())r=await go();return r}
+ function busyNow(){if(st==='play'||st==='drop')return true;var o=document.getElementById('lob');return !!(o&&getComputedStyle(o).display!=='none')}
+ function pj(s,d){try{var v=JSON.parse(s);return v==null?d:v}catch(e){return d}}
+ function uni(a,b){var o=Array.isArray(a)?a.slice():[];(Array.isArray(b)?b:[]).forEach(function(x){if(o.indexOf(x)<0)o.push(x)});return o}
+ function later(a,b){return String(a)>String(b)}
+ /* three-way merge of one key: b = last synced copy, l = this phone now, c = cloud now (all strings or undefined) */
+ function mk(k,b,l,c,hb){
+  if(l===c)return l;
+  if(hb){if(l===b)return c;if(c===b)return l}else{if(l==null)return c;if(c==null)return l}
+  var L2,C2,B,Lo,C,o,x;
+  switch(k){
+   case 'hr_coins':case 'hr_wins':return String(hb?Math.max(0,(+c||0)+(+l||0)-(+b||0)):Math.max(+l||0,+c||0));
+   case 'hr_pb':return String(Math.max(+l||0,+c||0));
+   case 'hr_skins':case 'hr_pi':return JSON.stringify(uni(pj(c,[]),pj(l,[])));
+   case 'hr_tut':return '1';
+   case 'hr_name':return c;
+   case 'hr_eq':case 'hr_ld':
+    B=pj(b,{});Lo=pj(l,{});C=pj(c,{});o={};
+    for(x in C)o[x]=C[x];
+    for(x in Lo)if(JSON.stringify(Lo[x])!==JSON.stringify(B[x]))o[x]=Lo[x];
+    return JSON.stringify(o);
+   case 'hr_dc':case 'hr_dm':
+    L2=pj(l,{});C2=pj(c,{});
+    if(L2.d===C2.d){C2.done=uni(C2.done,L2.done);return JSON.stringify(C2)}
+    return later(L2.d,C2.d)?l:c;
+   case 'hr_dl':
+    L2=pj(l,{});C2=pj(c,{});
+    if(L2.d===C2.d){C2.s=Math.max(L2.s|0,C2.s|0);return JSON.stringify(C2)}
+    return later(L2.d,C2.d)?l:c;
+   case 'hr_ss':
+    L2=pj(l,{});C2=pj(c,{});
+    if(L2.id===C2.id){C2.xp=Math.max(L2.xp|0,C2.xp|0);C2.cl=uni(C2.cl,L2.cl);C2.pcl=uni(C2.pcl,L2.pcl);return JSON.stringify(C2)}
+    return later(L2.id,C2.id)?l:c;
+   default:return l;
+  }
+ }
  async function run(){
+  if(RELOAD&&!busyNow()){RELOAD=0;location.reload();return}
   if(busy||!ACC.rt||!ACC.uid)return;busy=1;
   try{
    if(!await accFresh())return;
@@ -3068,9 +3104,19 @@ button:active{filter:brightness(1.22)}
    var rows=await r.json(),c=rows&&rows[0];
    if(!c){if(Object.keys(cur).length){var p=await api('POST','/rest/v1/player_saves',{uid:ACC.uid,data:cur,v:1},'return=minimal');if(p.ok)setMeta(1,snap)}return}
    if(c.v>(mt.v||0)){
-    if(st==='play'||st==='drop'){last=0;return}
-    var d=c.data||{};K.forEach(function(k){if(d[k]!=null)L.setItem(k,d[k]);else L.removeItem(k)});
-    var ns=JSON.stringify(gather());setMeta(c.v,ns);if(ns!==snap)location.reload();return}
+    if(busyNow()){last=0;return}
+    /* the cloud copy is newer: merge it with this phone's unsaved progress instead of replacing it */
+    var d=c.data||{},hb=!!mt.s,B=hb?pj(mt.s,{}):{},mg={},cs={};
+    K.forEach(function(k){if(d[k]!=null)cs[k]=d[k]});
+    var csn=JSON.stringify(cs);
+    K.forEach(function(k){var v=mk(k,B[k],cur[k],d[k],hb);if(v!=null)mg[k]=v});
+    var ns=JSON.stringify(mg);
+    K.forEach(function(k){if(mg[k]!=null)L.setItem(k,mg[k]);else L.removeItem(k)});
+    setMeta(c.v,csn); /* last known cloud copy; anything different is still unsaved and gets pushed below or on the next run */
+    if(ns!==csn){var u2=await api('PATCH','/rest/v1/player_saves?uid=eq.'+ACC.uid+'&v=eq.'+c.v,{data:mg,v:c.v+1,updated_at:new Date().toISOString()},'return=representation');
+     if(u2.ok){var j2=await u2.json();if(j2&&j2.length)setMeta(c.v+1,ns)}}
+    if(ns!==snap){if(busyNow())RELOAD=1;else location.reload()}
+    return}
    if(dirty){var u=await api('PATCH','/rest/v1/player_saves?uid=eq.'+ACC.uid+'&v=eq.'+c.v,{data:cur,v:c.v+1,updated_at:new Date().toISOString()},'return=representation');
     if(u.ok){var j=await u.json();if(j&&j.length)setMeta(c.v+1,snap)}}
   }catch(e){}finally{busy=0}}
