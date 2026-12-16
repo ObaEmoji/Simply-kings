@@ -1,5 +1,5 @@
 // Bump VERSION whenever you deploy a new index.html so players get the update.
-const VERSION = 'hr-v1';
+const VERSION = 'hr-v2';
 const FILES = ['./', './index.html', './manifest.json', './icons/icon-192.png', './icons/icon-512.png', './icons/icon-maskable-512.png', './icons/apple-touch-icon.png'];
 
 self.addEventListener('install', e => {
